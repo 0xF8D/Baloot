@@ -1,0 +1,237 @@
+// بلوت — © 0xF8D & Voidenns
+// منطق الحساب
+
+import SwiftUI
+
+enum Mode: String, Codable { case sun, hokm }
+enum Team: String, Codable { case us, them }
+
+enum Proj: String, Codable, CaseIterable, Identifiable {
+    case sira, fifty, hund, four, baloot, kab
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .sira: return "سرا"
+        case .fifty: return "خمسين"
+        case .hund: return "مية"
+        case .four: return "٤٠٠"
+        case .baloot: return "بلوت"
+        case .kab: return "كبوت"
+        }
+    }
+
+    func value(_ m: Mode) -> Int {
+        switch (self, m) {
+        case (.sira, .sun): return 4
+        case (.sira, .hokm): return 2
+        case (.fifty, .sun): return 10
+        case (.fifty, .hokm): return 5
+        case (.hund, .sun): return 20
+        case (.hund, .hokm): return 10
+        case (.four, .sun): return 40
+        case (.baloot, .hokm): return 2
+        default: return 0
+        }
+    }
+
+    static func available(_ m: Mode) -> [Proj] {
+        m == .sun ? [.sira, .fifty, .hund, .four, .kab] : [.sira, .fifty, .hund, .baloot, .kab]
+    }
+}
+
+struct ProjEntry: Codable, Identifiable, Equatable {
+    var id = UUID()
+    var proj: Proj
+    var team: Team
+}
+
+enum Mult: Int, Codable, CaseIterable, Identifiable {
+    case normal = 1, double = 2, triple = 3, four = 4, qahwa = 99
+    var id: Int { rawValue }
+    var label: String {
+        switch self {
+        case .normal: return "عادي"
+        case .double: return "دبل"
+        case .triple: return "ثري"
+        case .four: return "فور"
+        case .qahwa: return "قهوة"
+        }
+    }
+}
+
+struct Round: Codable, Identifiable, Equatable {
+    var id = UUID()
+    var us: Int
+    var them: Int
+    var note: String
+}
+
+final class Game: ObservableObject {
+    static let shared = Game()
+    static let target = 152
+
+    @Published var rounds: [Round] = [] { didSet { save() } }
+    @Published var teamUs: String = "" { didSet { save() } }
+    @Published var teamThem: String = "" { didSet { save() } }
+    @Published var names: [String] = [] { didSet { save() } }
+
+    @Published var mode: Mode = .sun
+    @Published var buyer: Team = .us
+    @Published var abnat: String = ""
+    @Published var projs: [ProjEntry] = []
+    @Published var asking: Proj? = nil
+    @Published var mult: Mult = .normal
+    @Published var stampClosed = false
+
+    private var loading = false
+
+    init() { load() }
+
+    var usTotal: Int { rounds.reduce(0) { $0 + $1.us } }
+    var themTotal: Int { rounds.reduce(0) { $0 + $1.them } }
+    var isOver: Bool { usTotal >= Game.target || themTotal >= Game.target }
+    var winner: Team? { isOver ? (usTotal >= themTotal ? .us : .them) : nil }
+    var totalAbnat: Int { mode == .sun ? 130 : 162 }
+
+    var abnatValue: Int { min(totalAbnat, max(0, Int(abnat) ?? 0)) }
+    var kabTeam: Team? { projs.first(where: { $0.proj == .kab })?.team }
+    var canRecord: Bool { !abnat.isEmpty || kabTeam != nil }
+
+    func setMode(_ m: Mode) {
+        mode = m
+        projs = []
+        asking = nil
+    }
+
+    func addProject(_ team: Team) {
+        guard let p = asking else { return }
+        if p == .kab { projs.removeAll { $0.proj == .kab } }
+        projs.append(ProjEntry(proj: p, team: team))
+        asking = nil
+    }
+
+    func removeProject(_ e: ProjEntry) {
+        projs.removeAll { $0.id == e.id }
+    }
+
+    /// يحوّل الأرقام العربية للإنجليزية ويقص لثلاث خانات
+    func setAbnat(_ s: String) {
+        let map: [Character: Character] = ["٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4",
+                                           "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9"]
+        let digits = String(s.compactMap { c -> Character? in
+            if let m = map[c] { return m }
+            return c.isASCII && c.isNumber ? c : nil
+        }.prefix(3))
+        if digits != abnat { abnat = digits }
+    }
+
+    func preview() -> (us: Int, them: Int) {
+        let sun = mode == .sun
+        let full = sun ? 26 : 16
+        var pu = 0, pt = 0
+        for e in projs where e.proj != .kab {
+            if e.team == .us { pu += e.proj.value(mode) } else { pt += e.proj.value(mode) }
+        }
+        var us = 0, them = 0
+        if let k = kabTeam {
+            let v = (sun ? 44 : 25) + pu + pt
+            if k == .us { us = v } else { them = v }
+        } else {
+            let a = abnatValue
+            us = sun ? Int((Double(a) / 10).rounded()) * 2 : Int((Double(a) / 10).rounded())
+            us = min(us, full)
+            them = full - us
+            us += pu
+            them += pt
+            if buyer == .us && us < them { them += us; us = 0 }
+            else if buyer == .them && them < us { us += them; them = 0 }
+        }
+        switch mult {
+        case .normal: break
+        case .qahwa:
+            if us >= them { us = Game.target; them = 0 } else { them = Game.target; us = 0 }
+        default:
+            let t = (us + them) * mult.rawValue
+            if us >= them { us = t; them = 0 } else { them = t; us = 0 }
+        }
+        return (us, them)
+    }
+
+    func note() -> String {
+        var parts = [mode == .sun ? "صن" : "حكم"]
+        for e in projs { parts.append("\(e.proj.label) \(e.team == .us ? "لنا" : "لهم")") }
+        if mult != .normal { parts.append(mult.label) }
+        return parts.joined(separator: " · ")
+    }
+
+    @discardableResult
+    func record() -> Bool {
+        guard canRecord else { return false }
+        let r = preview()
+        rounds.append(Round(us: r.us, them: r.them, note: note()))
+        abnat = ""
+        projs = []
+        asking = nil
+        mult = .normal
+        stampClosed = false
+        return true
+    }
+
+    func undo() {
+        guard !rounds.isEmpty else { return }
+        rounds.removeLast()
+        stampClosed = false
+    }
+
+    func reset() {
+        rounds = []
+        abnat = ""
+        projs = []
+        asking = nil
+        mult = .normal
+        stampClosed = false
+    }
+
+    // MARK: دق الولد
+
+    func addName(_ raw: String) {
+        let n = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !n.isEmpty else { return }
+        names.append(String(n.prefix(20)))
+    }
+
+    func draw() -> (a: String, b: String, rest: [String])? {
+        guard names.count >= 4 else { return nil }
+        let s = names.shuffled()
+        return ("\(s[0]) و \(s[1])", "\(s[2]) و \(s[3])", Array(s.dropFirst(4)))
+    }
+
+    // MARK: الحفظ
+
+    private struct Saved: Codable {
+        var rounds: [Round]
+        var teamUs: String
+        var teamThem: String
+        var names: [String]
+    }
+
+    private let key = "baloot.game.v1"
+
+    private func save() {
+        guard !loading else { return }
+        let s = Saved(rounds: rounds, teamUs: teamUs, teamThem: teamThem, names: names)
+        if let d = try? JSONEncoder().encode(s) { UserDefaults.standard.set(d, forKey: key) }
+    }
+
+    private func load() {
+        loading = true
+        defer { loading = false }
+        guard let d = UserDefaults.standard.data(forKey: key),
+              let s = try? JSONDecoder().decode(Saved.self, from: d) else { return }
+        rounds = s.rounds
+        teamUs = s.teamUs
+        teamThem = s.teamThem
+        names = s.names
+    }
+}

@@ -1,0 +1,6 @@
+Baloot.xcodeproj/
+build/
+Config/
+*.ipa
+Payload/
+.DS_Store

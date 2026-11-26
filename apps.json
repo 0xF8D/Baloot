@@ -1,0 +1,25 @@
+{
+  "name": "بلوت — 0xF8D",
+  "identifier": "com.f8d.baloot.source",
+  "apps": [
+    {
+      "name": "بلوت",
+      "bundleIdentifier": "com.f8d.baloot",
+      "developerName": "0xF8D & Voidenns",
+      "subtitle": "حاسبة البلوت الشعبية",
+      "localizedDescription": "حاسبة البلوت: صن وحكم ومشاريع ومضاعفة بضغطة، وصوت يقرأ النشرة، وختم نهاية الصكّة، ودق الولد لتقسيم الفرق، وثلاث ثيمات فخمة تتغير معها أيقونة التطبيق. المطورين: 0xF8D و Voidenns 🇸🇦 Saudi Made",
+      "iconURL": "https://raw.githubusercontent.com/0xF8D/Baloot/main/icon.png",
+      "tintColor": "C9A659",
+      "versions": [
+        {
+          "version": "1.0",
+          "date": "2026-11-26",
+          "localizedDescription": "الإصدار الأول.",
+          "downloadURL": "https://github.com/0xF8D/Baloot/releases/download/latest/Baloot.ipa",
+          "minOSVersion": "16.0"
+        }
+      ]
+    }
+  ],
+  "news": []
+}
