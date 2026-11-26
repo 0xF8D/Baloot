@@ -179,5 +179,7 @@ https://raw.githubusercontent.com/0xF8D/Baloot/main/apps.json
 
 **© 2026 0xF8D & Voidenns** · 🇸🇦 Saudi Made
 
+مشروع ثاني: [**دربك**](https://github.com/0xF8D/Darbak)، عداد خطوات بمستويات وتحديات
+
 </div>
  
