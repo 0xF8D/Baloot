@@ -9,7 +9,6 @@ struct SettingsView: View {
     @EnvironmentObject var prefs: Prefs
     @EnvironmentObject var game: Game
     @State private var iconChanged = false
-    @State private var voices: [AVSpeechSynthesisVoice] = []
 
     var body: some View {
         let t = Theme.of(prefs.theme)
@@ -66,51 +65,6 @@ struct SettingsView: View {
                             }
                         }
                         .tint(t.acc)
-
-                        Text("اختر نبرة الصوت (اضغط تسمعها)").font(t.body(12)).foregroundStyle(t.sub)
-                        HStack(spacing: 6) {
-                            ForEach(VoiceStyle.allCases) { v in
-                                let on = prefs.voiceStyle == v
-                                Button {
-                                    prefs.voiceStyle = v
-                                    Speaker.shared.score(us: 22, them: 33, prefs: prefs, style: v)
-                                } label: {
-                                    VStack(spacing: 1) {
-                                        Text("▶︎ \(v.name)").font(t.heavy(14))
-                                        Text(v.desc).font(t.body(11)).opacity(0.8)
-                                    }
-                                    .foregroundStyle(on ? t.accInk : t.ink)
-                                    .frame(maxWidth: .infinity, minHeight: 54)
-                                    .background(on ? t.acc : t.card, in: t.shape())
-                                    .overlay(t.shape().stroke(on ? t.acc : t.line, lineWidth: 1))
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-
-                        if voices.isEmpty {
-                            Text("يستخدم الصوت العربي الافتراضي في جوالك").font(t.body(12)).foregroundStyle(t.sub)
-                        } else {
-                            Text("الأصوات العربية في جوالك").font(t.body(12)).foregroundStyle(t.sub)
-                            FlowLayout(spacing: 6) {
-                                ForEach(voices, id: \.identifier) { v in
-                                    let on = prefs.voiceID == v.identifier
-                                    Button {
-                                        prefs.voiceID = v.identifier
-                                        Speaker.shared.score(us: 22, them: 33, prefs: prefs, voiceID: v.identifier)
-                                    } label: {
-                                        Text("▶︎ \(v.name)")
-                                            .font(t.heavy(13))
-                                            .foregroundStyle(t.ink)
-                                            .padding(.horizontal, 12)
-                                            .frame(height: 36)
-                                            .background(t.card, in: t.shape())
-                                            .overlay(t.shape().stroke(on ? t.acc : t.line, lineWidth: on ? 2 : 1))
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-                            }
-                        }
                     }
                     .padding(12)
                     .background(t.field, in: t.shape())
@@ -158,7 +112,6 @@ struct SettingsView: View {
             }
         }
         .environment(\.theme, t)
-        .onAppear { voices = Array(Speaker.arabicVoices.prefix(6)) }
     }
 
     private func label(_ s: String, _ t: Theme) -> some View {

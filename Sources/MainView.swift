@@ -338,6 +338,14 @@ struct EntryCard: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+
+                if let pt = game.projTeam {
+                    let w = pt == .us ? "لنا" : "لهم"
+                    Text("المشاريع هذي الجولة \(w) · أي مشروع بعده ينحسب \(w)")
+                        .font(t.body(12))
+                        .foregroundStyle(t.sub)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
 
             Seg(items: Mult.allCases.map { ($0, $0.label) }, selected: game.mult) { game.mult = $0 }
@@ -405,7 +413,7 @@ struct EntryCard: View {
                 ForEach(Proj.available(game.mode)) { pr in
                     Button {
                         Haptic.tap()
-                        withAnimation(.easeOut(duration: 0.15)) { game.asking = pr }
+                        withAnimation(.easeOut(duration: 0.15)) { game.tapProject(pr) }
                     } label: {
                         Text(pr.label)
                             .font(t.body(14))
@@ -430,7 +438,7 @@ struct EntryCard: View {
         Haptic.record()
         if game.isOver && !wasOver { Haptic.win() }
         if prefs.sound {
-            Speaker.shared.score(us: game.usTotal, them: game.themTotal, prefs: prefs)
+            Speaker.shared.score(us: game.usTotal, them: game.themTotal)
         }
     }
 }

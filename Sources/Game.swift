@@ -104,6 +104,21 @@ final class Game: ObservableObject {
         asking = nil
     }
 
+    /// أول فريق ياخذ مشروع بالجولة، والباقي له تلقائي (إلا البلوت والكبوت: لصاحبها دايما)
+    var projTeam: Team? {
+        projs.first { $0.proj != .baloot && $0.proj != .kab }?.team
+    }
+
+    /// ضغطت مشروع: لو الفريق محدد ينضاف له على طول، وإلا يسأل «لمين؟»
+    func tapProject(_ p: Proj) {
+        if p != .baloot && p != .kab, let t = projTeam {
+            asking = p
+            addProject(t)
+        } else {
+            asking = p
+        }
+    }
+
     func addProject(_ team: Team) {
         guard let p = asking else { return }
         if p == .kab { projs.removeAll { $0.proj == .kab } }
