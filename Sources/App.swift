@@ -23,6 +23,7 @@ struct RootView: View {
     @EnvironmentObject var prefs: Prefs
     @EnvironmentObject var game: Game
     @State private var showSettings = false
+    @State private var showIntro = true
 
     var body: some View {
         let t = Theme.of(prefs.theme)
@@ -60,6 +61,14 @@ struct RootView: View {
                 StampOverlay()
                     .transition(.opacity)
                     .zIndex(2)
+            }
+
+            if showIntro {
+                IntroView(kind: prefs.theme) {
+                    withAnimation(.easeOut(duration: 0.45)) { showIntro = false }
+                }
+                .transition(.opacity)
+                .zIndex(10)
             }
         }
         .environment(\.theme, t)
