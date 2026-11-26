@@ -2,77 +2,181 @@
 
 <img src="docs/social-preview.png" width="100%" alt="بلوت · Baloot">
 
+<br>
+
 # بلوت · Baloot
 
-حاسبة البلوت الشعبية: صن وحكم ومشاريع
+**حاسبة البلوت الشعبية، بتصميم سعودي فخم**
 
-[![Download](https://img.shields.io/badge/Download-Baloot.ipa-C9A659?style=for-the-badge)](https://github.com/0xF8D/Baloot/releases/download/latest/Baloot.ipa)
+<br>
 
-iOS 16+ · iPhone & iPad · by **0xF8D** & **Voidenns** · Saudi Made
+[![Download](https://img.shields.io/badge/Download-Baloot.ipa-C9A659?style=for-the-badge&labelColor=16130E)](https://github.com/0xF8D/Baloot/releases/download/latest/Baloot.ipa)
+&nbsp;
+[![Version](https://img.shields.io/github/v/release/0xF8D/Baloot?filter=v*&style=for-the-badge&label=Version&color=7A1F1D&labelColor=16130E)](https://github.com/0xF8D/Baloot/releases)
+
+![iOS](https://img.shields.io/badge/iOS-16+-F3EAD7?style=flat-square&labelColor=16130E)
+![iPhone & iPad](https://img.shields.io/badge/iPhone_&_iPad-✓-F3EAD7?style=flat-square&labelColor=16130E)
+![SwiftUI](https://img.shields.io/badge/SwiftUI-✓-F3EAD7?style=flat-square&labelColor=16130E)
+![Saudi Made](https://img.shields.io/badge/Saudi_Made-🇸🇦-F3EAD7?style=flat-square&labelColor=16130E)
 
 </div>
 
-<p align="center">
-  <img src="docs/screenshots/lux.png" width="30%" alt="الفاخر">
-  <img src="docs/screenshots/sadu.png" width="30%" alt="سدو">
-  <img src="docs/screenshots/qahwa.png" width="30%" alt="قهوة">
-</p>
+<br>
 
 <div dir="rtl">
 
-## المميزات
+## ✦ ليش بلوت؟
 
-- **حساب تلقائي:** تكتب أبناطكم، وأبناطهم تنحسب لحالها
-- **المشاريع بضغطة:** سرا، خمسين، مية، ٤٠٠، بلوت، كبوت، وتختار «لمين»
-- **المضاعفة:** دبل، ثري، فور، قهوة
-- **خسارة المشتري:** لو جاب أقل من خصمه تروح الجولة كلها للخصم
-- **ختم «انتهت الصكّة»** لما أحد يوصل ١٥٢
-- **دق الولد:** حط أسماء الشلة (٤ وأكثر) ويقسمهم فريقين عشوائياً
-- **ثلاث ثيمات فخمة:** الفاخر، سدو، قهوة، وأيقونة التطبيق تتغير معها
+بدل الورقة والقلم، تحسب الصكّة كاملة بضغطات: تكتب أبناطكم وأبناطهم تنحسب لحالها، تضغط المشروع ويسألك «لمين؟»، والمضاعفة وخسارة المشتري والكبوت كلها محسوبة. ولما أحد يوصل **١٥٢** ينختم «انتهت الصكّة».
 
-## التثبيت
+<br>
 
-1. حمّل [Baloot.ipa](https://github.com/0xF8D/Baloot/releases/download/latest/Baloot.ipa)
-2. ثبته بأي برنامج تثبيت (AltStore أو Sideloadly)
+<table>
+<tr>
+<td width="50%" valign="top">
 
-مصدر AltStore:
+### 🂡 الحساب
+- **صن وحكم:** الجولة ٢٦ في الصن و١٦ في الحكم
+- **أبناط الخصم تنحسب لحالها**، وتتقرّب لأقرب عشرة
+- **خسارة المشتري:** لو جاب أقل تروح الجولة كلها لخصمه
+- **تراجع** عن آخر جولة بضغطة
+
+</td>
+<td width="50%" valign="top">
+
+### ✦ المشاريع
+- **سرا، خمسين، مية، ٤٠٠، بلوت، كبوت**
+- تضغط المشروع ويسأل **«لمين؟»**
+- أول فريق ياخذ مشروع، **الباقي ينحسب له تلقائي**
+- البلوت والكبوت لصاحبها دايماً
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### ✕ المضاعفة
+- **دبل، ثري، فور**: تضرب الجولة وتعطيها للفايز
+- **قهوة**: تنهي الصكّة على طول
+
+</td>
+<td width="50%" valign="top">
+
+### 🎲 دق الولد
+- حط أسماء الشلة (**٤ وأكثر**)
+- يقسمهم **فريقين عشوائياً**
+- «اعتمد الفرق» يحط الأسماء تحت النتيجة
+
+</td>
+</tr>
+</table>
+
+<br>
+
+<div align="center">
+
+<img src="docs/themes.png" width="100%" alt="ثلاث ثيمات: الفاخر، سدو، قهوة">
+
+</div>
+
+<br>
+
+## ✦ التثبيت
+
+1. حمّل **[Baloot.ipa](https://github.com/0xF8D/Baloot/releases/download/latest/Baloot.ipa)**
+2. ثبته بأي برنامج تثبيت (AltStore أو SideStore أو Sideloadly)
+3. ولما ينزل تحديث، ثبّته **فوق القديم** وصكّتك ما تروح
+
+**مصدر AltStore / SideStore** (التحديثات توصلك بضغطة):
 
 ```
 https://raw.githubusercontent.com/0xF8D/Baloot/main/apps.json
 ```
 
-## قواعد الحساب
+<br>
 
-| | صن | حكم |
-|---|:---:|:---:|
-| الجولة | ٢٦ | ١٦ |
-| سرا | ٤ | ٢ |
-| خمسين | ١٠ | ٥ |
-| مية | ٢٠ | ١٠ |
-| أربعمية | ٤٠ | — |
-| بلوت | — | ٢ |
-| كبوت | ٤٤ | ٢٥ |
+## ✦ قواعد الحساب
 
-الأبناط تتقرّب لأقرب عشرة، والمضاعفة تضرب الجولة وتعطيها للفايز فيها، والقهوة تنهي الصكّة. الصكّة على **١٥٢**.
+<div align="center">
 
-## الخصوصية
-
-كل شي محفوظ في جوالك. ما فيه حسابات ولا إنترنت ولا إعلانات.
-
-## البناء
-
-SwiftUI + XcodeGen، ويتبنى تلقائي على GitHub Actions مع كل تحديث على `main`. الخطوط (ريم كوفي، عارف رقعة، أميري، لاله زار، تجوال، القاهرة) تحت رخصة OFL. مجلد `design/` فيه النموذج الأولي للتصميم.
+| | ☀️ صن | ♠️ حكم |
+|:---|:---:|:---:|
+| **الجولة** | ٢٦ | ١٦ |
+| **سرا** | ٤ | ٢ |
+| **خمسين** | ١٠ | ٥ |
+| **مية** | ٢٠ | ١٠ |
+| **أربعمية** | ٤٠ | — |
+| **بلوت** | — | ٢ |
+| **كبوت** | ٤٤ | ٢٥ |
 
 </div>
 
+- الأبناط تتقرّب لأقرب عشرة
+- المضاعفة تضرب الجولة وتعطيها للفايز فيها، والقهوة تنهي الصكّة
+- الصكّة على **١٥٢**
+
+<br>
+
+## ✦ الخصوصية
+
+كل شي محفوظ في جوالك: **ما فيه حسابات، ولا إنترنت، ولا إعلانات.**
+
+<br>
+
+## ✦ المطورين
+
+<div align="center">
+
+<table>
+<tr>
+<td align="center" width="200">
+<a href="https://github.com/0xF8D"><img src="https://github.com/0xF8D.png" width="90" style="border-radius:50%" alt="0xF8D"><br><b>0xF8D</b></a>
+</td>
+<td align="center" width="200">
+<a href="https://github.com/Voidenns"><img src="https://github.com/Voidenns.png" width="90" style="border-radius:50%" alt="Voidenns"><br><b>Voidenns</b></a>
+</td>
+</tr>
+</table>
+
+</div>
+
+<br>
+
+## ✦ للمطورين
+
+- **SwiftUI + XcodeGen**، ويتبنى تلقائي على GitHub Actions مع كل تحديث على `main`
+- **الخطوط:** ريم كوفي، عارف رقعة، أميري، لاله زار، تجوال، القاهرة (رخصة OFL)
+- **`design/`** فيه النموذج الأولي للتصميم
+
+</div>
+
+<br>
+
 ---
 
-## English
+<details>
+<summary><b>English</b></summary>
 
-**Baloot** is a score keeper for the Saudi card game Baloot. Sun and Hokm scoring, projects, doubling, a voice that reads the score after every round, a "game over" stamp at 152, a random team picker, and three premium themes that also switch the app icon. Everything stays on your phone.
+<br>
 
-[Download the latest IPA](https://github.com/0xF8D/Baloot/releases/download/latest/Baloot.ipa) and sideload it with AltStore or Sideloadly.
+**Baloot** is a score keeper for the Saudi card game Baloot, with a premium Saudi design.
+
+- **Sun & Hokm scoring:** type your points, the opponents' are calculated
+- **Projects:** Sira, Fifty, Hundred, 400, Baloot, Kaboot; once a team takes a project, later ones go to it automatically
+- **Doubling:** Double, Triple, Four, Qahwa, plus buyer-loss rule
+- **"Game over" stamp** at 152
+- **Team picker (دق الولد):** splits 4+ players into two random teams
+- **Three themes:** Luxury, Sadu, Qahwa, and the app icon changes with them
+- **Private:** no accounts, no internet, no ads
+
+[Download the latest IPA](https://github.com/0xF8D/Baloot/releases/download/latest/Baloot.ipa) and sideload it with AltStore, SideStore or Sideloadly.
+
+</details>
 
 ---
 
-<p align="center">© 2026 0xF8D & Voidenns · Saudi Made</p>
+<div align="center">
+
+**© 2026 0xF8D & Voidenns** · 🇸🇦 Saudi Made
+
+</div>
