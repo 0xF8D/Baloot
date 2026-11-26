@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بلوت</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Aref+Ruqaa:wght@700&amp;family=Reem+Kufi:wght@500;700&amp;family=Lalezar&amp;family=Cairo:wght@600;700;800&amp;family=Tajawal:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7D5F25}a:hover{color:#5A4116}
+input::placeholder{opacity:.45}
+.foil{background:linear-gradient(90deg,#8C6A2C,#E3C887 30%,#A8823A 55%,#E9D39B 80%,#8C6A2C)}
+.rule{height:1px;flex:1;background:linear-gradient(90deg,transparent,#A8823A,transparent)}
+.zig{height:12px;background:linear-gradient(135deg,#7E1F1A 33%,transparent 33%) 0 0/12px 12px,linear-gradient(225deg,#7E1F1A 33%,transparent 33%) 0 0/12px 12px,#F4EBDC}
+.dots{height:8px;background:radial-gradient(circle,#F4EBDC 1.6px,transparent 2px) 0 0/10px 8px,#1C1410}
+.vweave{width:10px;flex:none;background:linear-gradient(45deg,#7E1F1A 33%,transparent 33%) 0 0/10px 10px,linear-gradient(135deg,#7E1F1A 33%,transparent 33%) 0 0/10px 10px,#1C1410}
+@keyframes stampIn{0%{transform:scale(2.4) rotate(-14deg);opacity:0}55%{transform:scale(.9) rotate(-14deg);opacity:1}75%{transform:scale(1.04) rotate(-14deg)}100%{transform:scale(1) rotate(-14deg);opacity:1}}
+.stamp{animation:stampIn .55s cubic-bezier(.2,.9,.3,1.2) both}
+.pods{height:12px;background:radial-gradient(ellipse 6px 3.5px at 50% 50%,#6F7D45 92%,transparent 100%) 0 0/18px 12px,#3B2416}
+</style>
+</helmet>
+<div dir="rtl" style="{{st.root}}">
+
+<sc-if value="{{isLux}}" hint-placeholder-val="{{ true }}">
+<div style="flex:none">
+<div class="foil" aria-hidden="true" style="height:5px"></div>
+<header style="display:flex;align-items:center;gap:8px;padding:4px 12px 0">
+<div aria-hidden="true" style="{{lg.box}}"><div style="{{lg.d}}"></div><span style="{{lg.t}}">ب</span></div>
+<div style="flex:1;display:flex;align-items:center;gap:8px">
+<div class="rule"></div>
+<svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 L14 7 L7 14 L0 7 Z" fill="#A8823A"/></svg>
+<h1 style="margin:0;font-family:'Aref Ruqaa',serif;font-size:34px;font-weight:700;line-height:1.25;color:#141210">بلوت</h1>
+<svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 L14 7 L7 14 L0 7 Z" fill="#A8823A"/></svg>
+<div class="rule"></div>
+</div>
+<button aria-label="الإعدادات" onClick="{{openSheet}}" style="{{st.gear}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+</div>
+<section style="margin:6px 16px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:none">
+<div style="background:#141210;border-radius:14px;padding:4px">
+<div style="border:1px solid #A8823A;border-radius:11px;padding:6px 6px 9px;text-align:center">
+<div style="font-size:13px;font-weight:800;color:#D9BC7A">لنا</div>
+<div style="font-size:11px;font-weight:700;color:#BFAE88;min-height:15px">{{usNames}}</div>
+<div style="font-family:Amiri,serif;font-size:52px;font-weight:700;line-height:1.1;color:#F3E4BC">{{usTotal}}</div>
+<div style="display:inline-block;padding:2px 12px;border-radius:999px;background:#2A2520;color:#E9D39B;font-size:14px;font-weight:800">+{{lastUs}}</div>
+</div>
+</div>
+<div style="background:#FFFDF8;border-radius:14px;padding:4px;box-shadow:0 1px 0 #D9C9A3">
+<div style="border:1px solid #A8823A;border-radius:11px;padding:6px 6px 9px;text-align:center">
+<div style="font-size:13px;font-weight:800;color:#7D5F25">لهم</div>
+<div style="font-size:11px;font-weight:700;color:#7D5F25;min-height:15px">{{themNames}}</div>
+<div style="font-family:Amiri,serif;font-size:52px;font-weight:700;line-height:1.1;color:#141210">{{themTotal}}</div>
+<div style="display:inline-block;padding:2px 12px;border-radius:999px;background:#F1E8D4;color:#141210;font-size:14px;font-weight:800">+{{lastThem}}</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isSadu}}" hint-placeholder-val="{{ false }}">
+<div style="flex:none">
+<header style="background:#7E1F1A;color:#FBF5EA;padding:10px 12px 8px 16px;display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;align-items:center;gap:10px"><div aria-hidden="true" style="{{lg.box}}"><div style="{{lg.d}}"></div><span style="{{lg.t}}">ب</span></div>
+<div>
+<h1 style="margin:0;font-family:'Reem Kufi',sans-serif;font-size:32px;font-weight:700;line-height:1.15">بلوت</h1>
+<div style="font-size:11px;font-weight:800;letter-spacing:2px;color:#E0C58A">الصكّة على ١٥٢</div>
+</div>
+</div>
+<button aria-label="الإعدادات" onClick="{{openSheet}}" style="{{st.gear}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+<div aria-hidden="true"><div style="height:3px;background:#1C1410"></div><div class="zig"></div><div class="dots"></div><div style="height:2px;background:#B8913F"></div></div>
+</div>
+<section style="margin:10px 16px 0;display:flex;flex:none;background:#FBF5EA;border:2px solid #1C1410;border-radius:4px;box-shadow:inset 0 0 0 3px #FBF5EA,inset 0 0 0 4px #B8913F">
+<div style="flex:1;text-align:center;padding:9px 6px">
+<div style="font-size:13px;font-weight:800;color:#7E1F1A">لنا</div>
+<div style="font-size:11px;font-weight:700;color:#6E3A2E;min-height:15px">{{usNames}}</div>
+<div style="font-family:'Reem Kufi',sans-serif;font-size:50px;font-weight:700;line-height:1.1;color:#7E1F1A">{{usTotal}}</div>
+<div style="display:inline-block;padding:2px 12px;background:#7E1F1A;color:#FBF5EA;font-size:14px;font-weight:800;border-radius:2px">+{{lastUs}}</div>
+</div>
+<div class="vweave" aria-hidden="true" style="margin:6px 0"></div>
+<div style="flex:1;text-align:center;padding:9px 6px">
+<div style="font-size:13px;font-weight:800;color:#1C1410">لهم</div>
+<div style="font-size:11px;font-weight:700;color:#6E3A2E;min-height:15px">{{themNames}}</div>
+<div style="font-family:'Reem Kufi',sans-serif;font-size:50px;font-weight:700;line-height:1.1;color:#1C1410">{{themTotal}}</div>
+<div style="display:inline-block;padding:2px 12px;background:#1C1410;color:#FBF5EA;font-size:14px;font-weight:800;border-radius:2px">+{{lastThem}}</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isQahwa}}" hint-placeholder-val="{{ false }}">
+<div style="flex:none">
+<header style="background:#3B2416;padding:10px 12px 8px 18px;display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;align-items:center;gap:10px">
+<div aria-hidden="true" style="{{lg.box}}"><div style="{{lg.d}}"></div><span style="{{lg.t}}">ب</span></div>
+<div>
+<h1 style="margin:0;font-family:Lalezar,sans-serif;font-size:34px;font-weight:400;line-height:1.1;color:#F0C878">بلوت</h1>
+<div style="font-size:11px;font-weight:700;color:#E7D6BE">الصكّة على ١٥٢</div>
+</div>
+</div>
+<button aria-label="الإعدادات" onClick="{{openSheet}}" style="{{st.gear}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+<div class="pods" aria-hidden="true"></div>
+</div>
+<section style="margin:10px 16px 0;display:flex;flex-direction:column;gap:8px;flex:none">
+<div style="background:#3B2416;color:#FCF6EC;border-radius:24px 6px 24px 6px;padding:9px 16px;display:flex;align-items:center;gap:12px">
+<div style="width:64px"><div style="font-size:15px;font-weight:800;color:#F0C878">لنا</div><div style="font-size:11px;font-weight:700;color:#E7D6BE">{{usNamesOr}}</div></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px">
+<div style="height:8px;border-radius:4px;background:#5A3A26"><div style="width:{{usPct}};height:8px;border-radius:4px;background:#C98B2B"></div></div>
+<span style="align-self:flex-start;padding:1px 10px;border-radius:10px 3px 10px 3px;background:#C98B2B;color:#2A190F;font-size:13px;font-weight:800">+{{lastUs}}</span>
+</div>
+<div style="font-family:Lalezar,sans-serif;font-size:46px;line-height:1;min-width:66px;text-align:left">{{usTotal}}</div>
+</div>
+<div style="background:#FCF6EC;border:1.5px solid #3B2416;border-radius:24px 6px 24px 6px;padding:9px 16px;display:flex;align-items:center;gap:12px">
+<div style="width:64px"><div style="font-size:15px;font-weight:800;color:#3B2416">لهم</div><div style="font-size:11px;font-weight:700;color:#6B4630">{{themNamesOr}}</div></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px">
+<div style="height:8px;border-radius:4px;background:#EADBC6"><div style="width:{{themPct}};height:8px;border-radius:4px;background:#6F7D45"></div></div>
+<span style="align-self:flex-start;padding:1px 10px;border-radius:10px 3px 10px 3px;background:#6F7D45;color:#FCF6EC;font-size:13px;font-weight:800">+{{lastThem}}</span>
+</div>
+<div style="font-family:Lalezar,sans-serif;font-size:46px;line-height:1;min-width:66px;text-align:left;color:#3B2416">{{themTotal}}</div>
+</div>
+</section>
+</sc-if>
+
+<div style="{{st.lastLine}}">آخر جولة · {{lastNote}}</div>
+
+<sc-if value="{{winBanner}}" hint-placeholder-val="{{ false }}">
+<div style="{{st.win}}">{{winner}}</div>
+</sc-if>
+
+<section style="{{st.card}}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div style="{{st.segWrap}}">
+<button onClick="{{setSun}}" style="{{s.sun}}">صن</button>
+<button onClick="{{setHokm}}" style="{{s.hokm}}">حكم</button>
+</div>
+<div style="{{st.segWrap}}">
+<button onClick="{{buyUs}}" style="{{s.buyUs}}">اشترينا</button>
+<button onClick="{{buyThem}}" style="{{s.buyThem}}">اشتروا</button>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<label style="{{st.field}}">
+<span style="{{st.fieldLbl}}">أبناطنا</span>
+<input aria-label="أبناطنا" inputMode="numeric" placeholder="٠" value="{{abnat}}" onChange="{{onAbnat}}" style="{{st.inp}}">
+</label>
+<div style="{{st.fieldRO}}">
+<span style="{{st.fieldLbl}}">أبناطهم</span>
+<span style="{{st.roVal}}">{{themAbnat}}</span>
+</div>
+</div>
+
+<sc-if value="{{asking}}" hint-placeholder-val="{{ false }}">
+<div style="{{st.askRow}}">
+<span style="flex:1;font-weight:800">{{askLabel}} لمين؟</span>
+<button onClick="{{askUs}}" style="{{st.askUs}}">لنا</button>
+<button onClick="{{askThem}}" style="{{st.askThem}}">لهم</button>
+<button aria-label="إلغاء" onClick="{{askCancel}}" style="{{st.askX}}">✕</button>
+</div>
+</sc-if>
+<sc-if value="{{notAsking}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:5px">
+<sc-for list="{{projBtns}}" as="p" hint-placeholder-count="5"><button onClick="{{p.tap}}" style="{{p.style}}">{{p.label}}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hasTokens}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{tokens}}" as="k" hint-placeholder-count="2"><button onClick="{{k.remove}}" aria-label="احذف {{k.label}}" style="{{k.style}}">{{k.label}}  ✕</button></sc-for>
+</div>
+</sc-if>
+
+<div style="{{st.segWrap}}">
+<sc-for list="{{mults}}" as="m" hint-placeholder-count="5"><button onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button></sc-for>
+</div>
+
+<button onClick="{{record}}" style="{{st.rec}}">
+<span style="{{st.recTxt}}">سجّل الجولة</span>
+<span style="{{st.recPrev}}">لنا +{{prevUs}} · لهم +{{prevThem}}</span>
+</button>
+</section>
+
+<section style="margin:10px 16px 12px;flex:1;min-height:0;display:flex;flex-direction:column">
+<div style="{{st.histTitle}}"><span>السجل</span><span style="{{st.histCount}}">{{roundCount}} جولات</span></div>
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:3px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+<div style="{{r.style}}">
+<span style="{{st.rowN}}">{{r.n}}</span>
+<span style="flex:1">{{r.note}}</span>
+<span style="{{st.rowUs}}">{{r.us}}</span>
+<span style="{{st.rowThem}}">{{r.them}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<sc-if value="{{showStamp}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(20,16,12,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px">
+<div class="stamp" style="{{st.stamp}}">
+<div style="{{st.stampIn}}">
+<div style="font-size:15px;font-weight:800;letter-spacing:3px">✦ انتهت الصكّة ✦</div>
+<div style="{{st.stampWho}}">{{stampWho}}</div>
+<div style="font-size:16px;font-weight:800">{{usTotal}} — {{themTotal}}</div>
+</div>
+</div>
+<div style="display:flex;gap:10px">
+<button onClick="{{reset}}" style="{{st.stampBtn}}">صكّة جديدة</button>
+<button onClick="{{closeStamp}}" style="{{st.stampBtn2}}">إغلاق</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(20,16,12,.5);display:flex;flex-direction:column">
+<button aria-label="إغلاق" onClick="{{closeSheet}}" style="flex:1;min-height:60px;border:none;background:transparent;cursor:pointer"></button>
+<div style="{{st.sheet}}">
+
+<sc-if value="{{sheetMain}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2 style="{{st.sheetH}}">الإعدادات</h2>
+<button aria-label="إغلاق" onClick="{{closeSheet}}" style="{{st.iconBtn}}">✕</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<button onClick="{{undo}}" style="{{st.sheetBtn}}">↶ تراجع آخر جولة</button>
+<button onClick="{{reset}}" style="{{st.sheetBtn}}">صكّة جديدة</button>
+</div>
+<div>
+<div style="{{st.sheetLbl}}">الثيم</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="3">
+<button onClick="{{th.pick}}" style="{{th.style}}"><span aria-hidden="true" style="{{th.lb}}"><span style="{{th.ld}}"></span><span style="{{th.lt}}">ب</span></span>{{th.name}}</button>
+</sc-for>
+</div>
+</div>
+<div style="{{st.iconRow}}">
+<div aria-hidden="true" style="{{lgBig.box}}"><div style="{{lgBig.d}}"></div><span style="{{lgBig.t}}">ب</span></div>
+<div style="flex:1">
+<div style="font-size:14px;font-weight:800">أيقونة التطبيق</div>
+<div style="{{st.sheetSub}}">{{iconMsg}}</div>
+</div>
+</div>
+<div style="{{st.soundBox}}">
+<div style="display:flex;align-items:center;gap:8px">
+<div style="flex:1">
+<div style="font-size:15px;font-weight:800">الصوت</div>
+<div style="{{st.sheetSub}}">يقرأ النتيجة بعد كل تسجيل · {{soundLabel}}</div>
+</div>
+<button onClick="{{toggleSound}}" aria-pressed="{{soundOn}}" aria-label="تشغيل الصوت" style="{{st.switch}}"><span style="{{st.knob}}"></span></button>
+</div>
+<div style="{{st.sheetSub}}">اختر نبرة الصوت (اضغط تسمعها)</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+<sc-for list="{{vStyles}}" as="v" hint-placeholder-count="3">
+<button onClick="{{v.pick}}" style="{{v.style}}"><span style="font-size:14px;font-weight:800">▶︎ {{v.name}}</span><span style="font-size:11px;font-weight:700;opacity:.8">{{v.desc}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{hasVoices}}" hint-placeholder-val="{{ false }}">
+<div style="{{st.sheetSub}}">الأصوات العربية في جوالك</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{voiceBtns}}" as="v" hint-placeholder-count="2"><button onClick="{{v.pick}}" style="{{v.style}}">▶︎ {{v.name}}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{noVoices}}" hint-placeholder-val="{{ false }}">
+<div style="{{st.sheetSub}}">يستخدم الصوت العربي الافتراضي في جوالك</div>
+</sc-if>
+</div>
+<button onClick="{{openDq}}" style="{{st.sheetBig}}"><span>دق الولد 🎲</span><span aria-hidden="true">‹</span></button>
+<div style="{{st.credit}}">
+<div style="font-size:12px;font-weight:700;opacity:.8">تم برمجته من قبل</div>
+<div dir="ltr" style="display:flex;justify-content:center;gap:10px;margin-top:4px;font-size:17px;font-weight:800"><span>0xF8D</span><span style="opacity:.5">·</span><span>Voidenns</span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{sheetDq}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px">
+<button aria-label="رجوع" onClick="{{backMain}}" style="{{st.iconBtn}}">›</button>
+<h2 style="{{st.sheetH}}">دق الولد</h2>
+</div>
+<div style="display:flex;gap:8px">
+<input aria-label="اسم اللاعب" placeholder="اكتب اسم…" value="{{dqInput}}" onChange="{{onDqInput}}" onKeyDown="{{onDqKey}}" style="{{st.dqInp}}">
+<button onClick="{{addName}}" style="{{st.dqAdd}}">أضف</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;max-height:110px;overflow-y:auto">
+<sc-for list="{{names}}" as="n" hint-placeholder-count="4"><button onClick="{{n.remove}}" aria-label="احذف {{n.name}}" style="{{st.nameChip}}">{{n.name}}  ✕</button></sc-for>
+</div>
+<div style="{{st.dqHint}}">{{dqHint}}</div>
+<button onClick="{{draw}}" style="{{st.dqBtn}}">دق الولد</button>
+<sc-if value="{{hasDraw}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div style="{{st.teamA}}"><div style="font-size:12px;font-weight:800;opacity:.85">لنا</div><div style="font-size:17px;font-weight:800">{{drawA}}</div></div>
+<div style="{{st.teamB}}"><div style="font-size:12px;font-weight:800;opacity:.85">لهم</div><div style="font-size:17px;font-weight:800">{{drawB}}</div></div>
+</div>
+<sc-if value="{{drawRest}}" hint-placeholder-val="{{ false }}">
+<div style="{{st.dqHint}}">ينتظرون: {{drawRest}}</div>
+</sc-if>
+<button onClick="{{applyTeams}}" style="{{st.sheetBig}}"><span>اعتمد الفرق</span><span aria-hidden="true">✓</span></button>
+</sc-if>
+</div>
+</sc-if>
+
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["lux","sadu","qahwa"],"default":"lux"},"sheet":{"editor":null,"default":""},"demo":{"editor":null,"default":""},"$preview":{"width":390,"height":844}}'>
+const TH = {
+  lux:{name:'الفاخر',bg:'linear-gradient(45deg,rgba(168,130,58,.07) 25%,transparent 25%,transparent 75%,rgba(168,130,58,.07) 75%) 0 0/22px 22px,linear-gradient(45deg,rgba(168,130,58,.07) 25%,transparent 25%,transparent 75%,rgba(168,130,58,.07) 75%) 11px 11px/22px 22px,#F8F4EC',
+    card:'#FFFDF8',field:'#F8F4EC',ink:'#141210',sub:'#7D5F25',line:'#D9C9A3',acc:'#141210',accInk:'#F3E4BC',alt:'#A8823A',altInk:'#141210',
+    num:'Amiri,serif',head:"'Aref Ruqaa',serif",hw:700,body:'Tajawal,sans-serif',r:'10px',R:'16px',gearC:'#141210',gearBg:'transparent',sw:['#141210','#E3C887']},
+  sadu:{name:'سدو',bg:'linear-gradient(0deg,rgba(126,31,26,.04) 1px,transparent 1px) 0 0/100% 4px,#F4EBDC',
+    card:'#FBF5EA',field:'#F4EBDC',ink:'#1C1410',sub:'#6E3A2E',line:'#CDB596',acc:'#7E1F1A',accInk:'#FBF5EA',alt:'#1C1410',altInk:'#FBF5EA',
+    num:"'Reem Kufi',sans-serif",head:"'Reem Kufi',sans-serif",hw:700,body:'Tajawal,sans-serif',r:'3px',R:'4px',gearC:'#FBF5EA',gearBg:'rgba(0,0,0,.18)',sw:['#7E1F1A','#F4EBDC']},
+  qahwa:{name:'قهوة',bg:'radial-gradient(ellipse 5px 3px at 10px 10px,rgba(59,36,22,.06) 90%,transparent 100%) 0 0/28px 28px,radial-gradient(ellipse 5px 3px at 24px 22px,rgba(59,36,22,.06) 90%,transparent 100%) 0 0/28px 28px,#F6EDE0',
+    card:'#FCF6EC',field:'#F6EDE0',ink:'#2A190F',sub:'#6B4630',line:'#E2CFB4',acc:'#3B2416',accInk:'#F0C878',alt:'#6F7D45',altInk:'#FCF6EC',
+    num:'Lalezar,sans-serif',head:'Lalezar,sans-serif',hw:400,body:'Cairo,sans-serif',r:'14px 4px 14px 4px',R:'24px 8px 24px 8px',gearC:'#F0C878',gearBg:'rgba(255,255,255,.08)',sw:['#3B2416','#C98B2B']}
+};
+const ORDER=['lux','sadu','qahwa'];
+const LG={lux:{bg:'#121010',f:'#C9A659',t:'#F3E4BC'},sadu:{bg:'#4E1210',f:'#D4B06A',t:'#F1DDA4'},qahwa:{bg:'#2A190F',f:'#C98B2B',t:'#F0C878'}};
+function logo(k,sz){ const c=LG[k]||LG.lux, d=Math.round(sz*.62);
+  return { box:`position:relative;width:${sz}px;height:${sz}px;flex:none;border-radius:${Math.round(sz*.26)}px;background:${c.bg};box-shadow:0 0 0 1px ${c.f},0 2px 6px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;overflow:hidden`,
+    d:`position:absolute;width:${d}px;height:${d}px;transform:rotate(45deg);border:1.5px solid ${c.f};box-sizing:border-box`,
+    t:`position:relative;font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:${Math.round(sz*.46)}px;line-height:1;color:${c.t};margin-top:${Math.round(sz*.06)}px` }; }
+const PV = { sun:{sira:4,fifty:10,hund:20,four:40}, hokm:{sira:2,fifty:5,hund:10,baloot:2} };
+const PLBL = {sira:'سرا',fifty:'خمسين',hund:'مية',four:'٤٠٠',baloot:'بلوت',kab:'كبوت'};
+const ML = [[1,'عادي'],[2,'دبل'],[3,'ثري'],[4,'فور'],['q','قهوة']];
+function ar(n){ return Number(n).toLocaleString('ar-EG'); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { theme:null, mode:'sun', buyer:'us', abnat:'', projs:[], ask:'', mult:1,
+      rounds:[ {us:20,them:6,note:'صن · سرا'}, {us:4,them:14,note:'حكم · بلوت'}, {us:14,them:12,note:'صن'} ].concat(props.demo==='win'?[{us:120,them:0,note:'صن · مية لنا · دبل'}]:[]),
+      sound:true, vStyle:'fakhm', voiceName:'', voices:[], stampClosed:false, sheet:props.sheet||'', names:['محمد','خالد','عبدالعزيز','عبدالله','فهد'], dqInput:'', draw:null, teams:null };
+  }
+  calc(){
+    const s=this.state, sun=s.mode==='sun', total=sun?130:162, full=sun?26:16, pv=PV[s.mode];
+    let pu=0, pt=0, kab='';
+    s.projs.forEach(p=>{ if(p.k==='kab'){ kab=p.team; return; } const v=pv[p.k]||0; if(p.team==='us') pu+=v; else pt+=v; });
+    let us, them;
+    if(kab){ const k=(sun?44:25)+pu+pt; us=kab==='us'?k:0; them=kab==='them'?k:0; }
+    else {
+      const a=Math.max(0,Math.min(total,parseInt(s.abnat,10)||0));
+      us=sun?Math.round(a/10)*2:Math.round(a/10); if(us>full) us=full;
+      them=full-us; us+=pu; them+=pt;
+      if(s.buyer==='us'&&us<them){ them+=us; us=0; }
+      else if(s.buyer==='them'&&them<us){ us+=them; them=0; }
+    }
+    if(s.mult==='q'){ if(us>=them){us=152;them=0;} else {them=152;us=0;} }
+    else if(s.mult>1){ const t=(us+them)*s.mult; if(us>=them){us=t;them=0;} else {them=t;us=0;} }
+    return {us,them,kab};
+  }
+  componentDidMount(){
+    this._load=()=>{ try{ const v=(window.speechSynthesis.getVoices()||[]).filter(x=>/^ar/i.test(x.lang));
+      this.setState({voices:v.slice(0,6).map(x=>({name:x.name,lang:x.lang}))}); }catch(e){} };
+    this._load();
+    try{ window.speechSynthesis.addEventListener('voiceschanged',this._load); }catch(e){}
+  }
+  componentWillUnmount(){ try{ window.speechSynthesis.removeEventListener('voiceschanged',this._load); }catch(e){} }
+  say(us, them, opt){
+    try {
+      const sp=window.speechSynthesis; if(!sp) return;
+      const o=Object.assign({style:this.state.vStyle, voice:this.state.voiceName}, opt||{});
+      let txt=`لنا ${us}، لهم ${them}`;
+      if(us>=152||them>=152) txt = (us>=them ? 'انتهت الصكّة لنا! ' : 'انتهت الصكّة لهم! ') + txt;
+      const u=new SpeechSynthesisUtterance(txt);
+      const VS={normal:[1,1],fakhm:[.82,.7],hype:[1.15,1.3]}[o.style]||[1,1];
+      u.lang='ar-SA'; u.rate=VS[0]; u.pitch=VS[1];
+      const all=sp.getVoices()||[];
+      const v=all.find(x=>x.name===o.voice) || all.find(x=>/^ar-SA/i.test(x.lang)) || all.find(x=>/^ar/i.test(x.lang));
+      if(v) u.voice=v;
+      sp.cancel(); sp.speak(u);
+    } catch(e) {}
+  }
+  note(){
+    const s=this.state, parts=[s.mode==='sun'?'صن':'حكم'];
+    s.projs.forEach(p=>parts.push(PLBL[p.k]+(p.team==='us'?' لنا':' لهم')));
+    if(s.mult!==1) parts.push(ML.find(x=>x[0]===s.mult)[1]);
+    return parts.join(' · ');
+  }
+  renderVals(){
+    const s=this.state, key=(s.theme||this.props.theme||'lux'), T=TH[key]||TH.lux;
+    const set=o=>()=>this.setState(o);
+    const seg=on=>`flex:1;min-width:0;height:40px;padding:0;border:none;border-radius:${T.r};font-family:${T.body};font-size:15px;font-weight:800;cursor:pointer;background:${on?T.acc:'transparent'};color:${on?T.accInk:T.ink}`;
+    const tile=`flex:1;min-width:0;height:44px;padding:0 2px;border-radius:${T.r};border:1px solid ${T.line};background:${T.field};color:${T.ink};font-family:${T.body};font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap`;
+    const usTotal=s.rounds.reduce((a,r)=>a+r.us,0), themTotal=s.rounds.reduce((a,r)=>a+r.them,0);
+    const last=s.rounds[s.rounds.length-1];
+    const prev=this.calc(), total=s.mode==='sun'?130:162;
+    const a=Math.max(0,Math.min(total,parseInt(s.abnat,10)||0));
+    const keys=s.mode==='sun'?['sira','fifty','hund','four','kab']:['sira','fifty','hund','baloot','kab'];
+    const addProj=team=>()=>this.setState(st=>{
+      let p=st.projs.slice(); if(st.ask==='kab') p=p.filter(x=>x.k!=='kab');
+      p.push({k:st.ask,team}); return {projs:p,ask:''}; });
+    let winner='';
+    if(usTotal>=152||themTotal>=152) winner = usTotal>=themTotal ? 'انتهت الصكّة لنا' : 'انتهت الصكّة لهم';
+    const stampC = key==='lux' ? '#8C6A2C' : T.acc;
+    const VSL=[['fakhm','فخم','هادي وعميق'],['normal','عادي','واضح'],['hype','حماسي','سريع وعالي']];
+    const n=s.names.length;
+    const addName=()=>this.setState(st=>{ const v=st.dqInput.trim(); if(!v) return null; return {names:st.names.concat([v]),dqInput:''}; });
+    const tA=s.teams?s.teams.us:'', tB=s.teams?s.teams.them:'';
+    return {
+      lg:logo(key,42),
+      lgBig:logo(key,56), iconMsg:s.iconChanged?'✓ تغيّرت أيقونة التطبيق':'تتغير تلقائياً مع الثيم',
+      isLux:key==='lux', isSadu:key==='sadu', isQahwa:key==='qahwa',
+      usNames:tA, themNames:tB, usNamesOr:tA||'باقي '+ar(Math.max(0,152-usTotal)), themNamesOr:tB||'باقي '+ar(Math.max(0,152-themTotal)),
+      usTotal:ar(usTotal), themTotal:ar(themTotal),
+      usPct:Math.min(100,Math.round(usTotal/152*100))+'%', themPct:Math.min(100,Math.round(themTotal/152*100))+'%',
+      lastUs:ar(last?last.us:0), lastThem:ar(last?last.them:0), lastNote:last?last.note:'—',
+      winner, showStamp:!!winner&&!s.stampClosed, winBanner:winner&&s.stampClosed?winner:'',
+      stampWho: usTotal>=themTotal ? 'لنا' : 'لهم', closeStamp:set({stampClosed:true}),
+      vStyles:VSL.map(([k,nm,d])=>({name:nm, desc:d, pick:()=>{ this.setState({vStyle:k}); this.say(22,33,{style:k}); },
+        style:`height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:${T.r};border:${s.vStyle===k?'2px solid '+T.acc:'1px solid '+T.line};background:${s.vStyle===k?T.acc:T.card};color:${s.vStyle===k?T.accInk:T.ink};font-family:${T.body};cursor:pointer`})),
+      hasVoices:s.voices.length>0, noVoices:s.voices.length===0,
+      voiceBtns:s.voices.map(v=>({name:v.name.replace(/\s*\(.*\)/,''), pick:()=>{ this.setState({voiceName:v.name}); this.say(22,33,{voice:v.name}); },
+        style:`height:36px;padding:0 12px;border-radius:${T.r};border:${s.voiceName===v.name?'2px solid '+T.acc:'1px solid '+T.line};background:${T.card};color:${T.ink};font-family:${T.body};font-size:13px;font-weight:800;cursor:pointer`})),
+      abnat:s.abnat, themAbnat:s.abnat===''?'—':ar(total-a),
+      onAbnat:e=>this.setState({abnat:e.target.value.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[^0-9]/g,'').slice(0,3)}),
+      setSun:()=>this.setState({mode:'sun',projs:[],ask:''}), setHokm:()=>this.setState({mode:'hokm',projs:[],ask:''}),
+      buyUs:set({buyer:'us'}), buyThem:set({buyer:'them'}),
+      asking:!!s.ask, notAsking:!s.ask, askLabel:PLBL[s.ask]||'',
+      askUs:addProj('us'), askThem:addProj('them'), askCancel:set({ask:''}),
+      projBtns:keys.map(k=>({label:PLBL[k], style:tile, tap:set({ask:k})})),
+      hasTokens:s.projs.length>0,
+      tokens:s.projs.map((p,i)=>({label:`${PLBL[p.k]} · ${p.team==='us'?'لنا':'لهم'}`,
+        remove:()=>this.setState(st=>({projs:st.projs.filter((_,j)=>j!==i)})),
+        style:`height:34px;padding:0 12px;border:none;border-radius:${T.r};background:${p.team==='us'?T.acc:T.alt};color:${p.team==='us'?T.accInk:T.altInk};font-family:${T.body};font-size:13px;font-weight:800;cursor:pointer`})),
+      mults:ML.map(([k,l])=>({label:l, pick:set({mult:k}), style:seg(s.mult===k)})),
+      prevUs:ar(prev.us), prevThem:ar(prev.them),
+      record:()=>{ if(s.abnat===''&&!prev.kab) return;
+        const r=this.calc(), nt=this.note();
+        this.setState(st=>({rounds:st.rounds.concat([{us:r.us,them:r.them,note:nt}]),abnat:'',projs:[],ask:'',mult:1,stampClosed:false}));
+        if(s.sound) this.say(usTotal+r.us, themTotal+r.them); },
+      soundOn:s.sound, soundLabel:s.sound?'شغّال':'مطفي',
+      toggleSound:()=>this.setState(st=>({sound:!st.sound})),
+      testSound:()=>this.say(usTotal, themTotal),
+      roundCount:ar(s.rounds.length),
+      rows:s.rounds.map((r,i)=>({n:ar(i+1),note:r.note,us:ar(r.us),them:ar(r.them)})).reverse().map((r,j)=>Object.assign({},r,{
+        style:`display:flex;gap:8px;align-items:center;padding:7px 12px;font-size:14px;font-weight:${j===0?800:600};border-radius:${T.r};background:${j===0?T.card:'transparent'};box-shadow:${j===0?'0 0 0 1.5px '+T.alt:'none'};border-bottom:1px solid ${j===0?'transparent':T.line};color:${T.ink}`})),
+      sheetOpen:!!s.sheet, sheetMain:s.sheet==='main', sheetDq:s.sheet==='dq',
+      openSheet:set({sheet:'main'}), closeSheet:set({sheet:''}), openDq:set({sheet:'dq'}), backMain:set({sheet:'main'}),
+      undo:()=>this.setState(st=>({rounds:st.rounds.slice(0,-1),sheet:'',stampClosed:false})),
+      reset:()=>this.setState({rounds:[],abnat:'',projs:[],ask:'',mult:1,sheet:'',stampClosed:false}),
+      themes:ORDER.map(k=>({name:TH[k].name, pick:()=>{ this.setState({theme:k,iconChanged:true}); clearTimeout(this._t); this._t=setTimeout(()=>this.setState({iconChanged:false}),2200); },
+        style:`height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:${T.r};border:${k===key?'2px solid '+T.acc:'1px solid '+T.line};background:${T.field};color:${T.ink};font-family:${T.body};font-size:14px;font-weight:800;cursor:pointer`,
+        lb:logo(k,26).box, ld:logo(k,26).d, lt:logo(k,26).t})),
+      dqInput:s.dqInput, onDqInput:e=>this.setState({dqInput:e.target.value.slice(0,20)}),
+      onDqKey:e=>{ if(e.key==='Enter'){ e.preventDefault(); addName(); } }, addName,
+      names:s.names.map((nm,i)=>({name:nm, remove:()=>this.setState(st=>({names:st.names.filter((_,j)=>j!==i),draw:null}))})),
+      dqHint: n<4 ? `${ar(n)} أسماء · يحتاج ${ar(4-n)} بعد` : `${ar(n)} أسماء · جاهزين`,
+      draw:()=>{ if(s.names.length<4) return; const sh=shuffle(s.names); this.setState({draw:{a:sh[0]+' و '+sh[1], b:sh[2]+' و '+sh[3], rest:sh.slice(4).join('، ')}}); },
+      hasDraw:!!s.draw, drawA:s.draw?s.draw.a:'', drawB:s.draw?s.draw.b:'', drawRest:s.draw?s.draw.rest:'',
+      applyTeams:()=>this.setState(st=>({teams:{us:st.draw.a,them:st.draw.b},sheet:''})),
+      s:{ sun:seg(s.mode==='sun'), hokm:seg(s.mode==='hokm'), buyUs:seg(s.buyer==='us'), buyThem:seg(s.buyer==='them') },
+      st:{
+        root:`position:relative;width:390px;height:844px;box-sizing:border-box;background:${T.bg};font-family:${T.body};color:${T.ink};display:flex;flex-direction:column;overflow:hidden`,
+        gear:`width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:none;border-radius:50%;background:${T.gearBg};color:${T.gearC};cursor:pointer;padding:0`,
+        lastLine:`margin:6px 16px 0;text-align:center;font-size:12px;font-weight:800;color:${T.sub};flex:none`,
+        win:`margin:8px 16px 0;padding:8px;text-align:center;border-radius:${T.r};background:${T.acc};color:${T.accInk};font-family:${T.head};font-weight:${T.hw};font-size:22px;flex:none`,
+        card:`margin:8px 16px 0;padding:10px;background:${T.card};border-radius:${T.R};display:flex;flex-direction:column;gap:8px;box-shadow:0 0 0 1px ${T.line},0 6px 16px rgba(60,40,20,.06);flex:none`,
+        segWrap:`display:flex;gap:3px;padding:3px;background:${T.field};border-radius:${T.r};box-shadow:inset 0 0 0 1px ${T.line}`,
+        field:`display:flex;align-items:center;gap:8px;height:46px;box-sizing:border-box;padding:0 12px;border-radius:${T.r};border:1.5px solid ${T.acc};background:${T.field}`,
+        fieldRO:`display:flex;align-items:center;gap:8px;height:46px;box-sizing:border-box;padding:0 12px;border-radius:${T.r};border:1px dashed ${T.line}`,
+        fieldLbl:`font-size:12px;font-weight:800;color:${T.sub};white-space:nowrap`,
+        inp:`flex:1;min-width:0;height:40px;border:none;outline:none;background:transparent;font-family:${T.num};font-size:25px;font-weight:700;text-align:left;color:${T.ink}`,
+        roVal:`flex:1;text-align:left;font-family:${T.num};font-size:25px;font-weight:700;color:${T.sub}`,
+        askRow:`display:flex;align-items:center;gap:6px;height:44px;padding:0 4px 0 12px;border-radius:${T.r};background:${T.field};box-shadow:inset 0 0 0 1.5px ${T.alt};font-size:15px;color:${T.ink}`,
+        askUs:`height:36px;padding:0 18px;border:none;border-radius:${T.r};background:${T.acc};color:${T.accInk};font-family:${T.body};font-size:15px;font-weight:800;cursor:pointer`,
+        askThem:`height:36px;padding:0 18px;border:none;border-radius:${T.r};background:${T.alt};color:${T.altInk};font-family:${T.body};font-size:15px;font-weight:800;cursor:pointer`,
+        askX:`width:36px;height:36px;border:none;border-radius:50%;background:transparent;color:${T.sub};font-size:16px;cursor:pointer`,
+        rec:`height:52px;border:none;border-radius:${T.r};background:${T.acc};color:${T.accInk};cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 16px;box-shadow:inset 0 -3px 0 ${T.alt}`,
+        recTxt:`font-family:${T.head};font-weight:${T.hw};font-size:22px`,
+        recPrev:`font-family:${T.body};font-size:14px;font-weight:700;opacity:.85`,
+        histTitle:`display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 4px;font-family:${T.head};font-weight:${T.hw};font-size:19px;color:${T.ink}`,
+        histCount:`font-family:${T.body};font-size:12px;font-weight:700;color:${T.sub}`,
+        rowN:`width:20px;color:${T.sub};font-weight:800`,
+        rowUs:`width:40px;text-align:center;font-family:${T.num};font-size:18px;font-weight:700;color:${T.acc}`,
+        rowThem:`width:40px;text-align:center;font-family:${T.num};font-size:18px;font-weight:700;color:${T.ink}`,
+        sheet:`background:${T.card};border-radius:22px 22px 0 0;padding:16px 16px 22px;box-shadow:0 -1px 0 ${T.line};max-height:600px;overflow-y:auto`,
+        sheetH:`margin:0;flex:1;font-family:${T.head};font-weight:${T.hw};font-size:24px;color:${T.ink}`,
+        iconBtn:`width:44px;height:44px;border:none;border-radius:50%;background:${T.field};color:${T.ink};font-size:20px;font-weight:700;cursor:pointer`,
+        sheetBtn:`height:48px;border-radius:${T.r};border:1px solid ${T.line};background:${T.field};color:${T.ink};font-family:${T.body};font-size:14px;font-weight:800;cursor:pointer`,
+        sheetLbl:`font-size:13px;font-weight:800;color:${T.sub};margin-bottom:6px`,
+        sheetBig:`height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border:none;border-radius:${T.r};background:${T.acc};color:${T.accInk};font-family:${T.head};font-weight:${T.hw};font-size:20px;cursor:pointer`,
+        iconRow:`display:flex;align-items:center;gap:12px;margin-top:8px;padding:10px 12px;border-radius:${T.r};border:1px solid ${s.iconChanged?T.alt:T.line};background:${T.field};color:${T.ink}`,
+        soundBox:`display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:${T.r};border:1px solid ${T.line};background:${T.field};color:${T.ink}`,
+        stamp:`width:250px;height:250px;border-radius:50%;border:5px solid ${stampC};box-shadow:inset 0 0 0 4px ${T.card},inset 0 0 0 7px ${stampC},0 12px 40px rgba(0,0,0,.35);background:${T.card};color:${stampC};display:flex;align-items:center;justify-content:center;font-family:${T.body}`,
+        stampIn:`text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 20px;border-top:2px solid ${stampC};border-bottom:2px solid ${stampC};padding:8px 18px`,
+        stampWho:`font-family:${T.head};font-weight:${T.hw};font-size:78px;line-height:1.05`,
+        stampBtn:`height:50px;padding:0 24px;border:none;border-radius:${T.r};background:${T.acc};color:${T.accInk};font-family:${T.body};font-size:16px;font-weight:800;cursor:pointer;box-shadow:inset 0 -3px 0 ${T.alt}`,
+        stampBtn2:`height:50px;padding:0 24px;border-radius:${T.r};border:1.5px solid ${T.card};background:transparent;color:${T.card};font-family:${T.body};font-size:16px;font-weight:800;cursor:pointer`,
+        sheetSub:`font-size:12px;font-weight:700;color:${T.sub}`,
+        testBtn:`height:40px;padding:0 12px;border-radius:${T.r};border:1px solid ${T.line};background:${T.card};color:${T.ink};font-family:${T.body};font-size:13px;font-weight:800;cursor:pointer`,
+        switch:`position:relative;width:56px;height:32px;flex:none;border:none;border-radius:999px;background:${s.sound?T.acc:T.line};cursor:pointer;padding:0;margin:6px 0`,
+        knob:`position:absolute;top:4px;${s.sound?'left:4px':'left:28px'};width:24px;height:24px;border-radius:50%;background:${s.sound?T.accInk:T.card};box-shadow:0 1px 2px rgba(0,0,0,.25)`,
+        credit:`text-align:center;padding:12px;border-radius:${T.r};border:1px dashed ${T.alt};color:${T.ink}`,
+        dqInp:`flex:1;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border-radius:${T.r};border:1.5px solid ${T.acc};background:${T.field};font-family:${T.body};font-size:16px;font-weight:700;color:${T.ink};outline:none`,
+        dqAdd:`height:46px;padding:0 18px;border:none;border-radius:${T.r};background:${T.alt};color:${T.altInk};font-family:${T.body};font-size:15px;font-weight:800;cursor:pointer`,
+        nameChip:`height:36px;padding:0 12px;border-radius:${T.r};border:1px solid ${T.line};background:${T.field};color:${T.ink};font-family:${T.body};font-size:14px;font-weight:700;cursor:pointer`,
+        dqHint:`font-size:12px;font-weight:700;color:${T.sub};text-align:center`,
+        dqBtn:`height:52px;border:none;border-radius:${T.r};background:${n>=4?T.acc:T.line};color:${n>=4?T.accInk:T.sub};font-family:${T.head};font-weight:${T.hw};font-size:22px;cursor:${n>=4?'pointer':'not-allowed'}`,
+        teamA:`padding:10px;text-align:center;border-radius:${T.r};background:${T.acc};color:${T.accInk}`,
+        teamB:`padding:10px;text-align:center;border-radius:${T.r};background:${T.alt};color:${T.altInk}`
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
