@@ -2,7 +2,6 @@
 // الإعدادات ودق الولد
 
 import SwiftUI
-import AVFoundation
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
@@ -56,19 +55,6 @@ struct SettingsView: View {
                         .background(t.field, in: t.shape())
                         .overlay(t.shape().stroke(iconChanged ? t.alt : t.line, lineWidth: 1))
                     }
-
-                    VStack(alignment: .leading, spacing: 10) {
-                        Toggle(isOn: $prefs.sound) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("الصوت").font(t.heavy(15)).foregroundStyle(t.ink)
-                                Text("يقرأ النتيجة بعد كل تسجيل").font(t.body(12)).foregroundStyle(t.sub)
-                            }
-                        }
-                        .tint(t.acc)
-                    }
-                    .padding(12)
-                    .background(t.field, in: t.shape())
-                    .overlay(t.shape().stroke(t.line, lineWidth: 1))
 
                     NavigationLink {
                         DqView { dismiss() }

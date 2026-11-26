@@ -437,9 +437,6 @@ struct EntryCard: View {
         withAnimation(.easeOut(duration: 0.3)) { game.record() }
         Haptic.record()
         if game.isOver && !wasOver { Haptic.win() }
-        if prefs.sound {
-            Speaker.shared.score(us: game.usTotal, them: game.themTotal)
-        }
     }
 }
 
