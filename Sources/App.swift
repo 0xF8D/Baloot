@@ -35,10 +35,7 @@ struct RootView: View {
                 ScrollView {
                     VStack(spacing: 10) {
                         ScoreView()
-                        Text("آخر جولة · \(game.rounds.last?.note ?? "—")")
-                            .font(t.heavy(12))
-                            .foregroundStyle(t.sub)
-                            .lineLimit(1)
+                        HistoryView()
                         if game.isOver && game.stampClosed {
                             Text(game.winner == .us ? "انتهت الصكّة لنا" : "انتهت الصكّة لهم")
                                 .font(t.head(22))
@@ -48,7 +45,6 @@ struct RootView: View {
                                 .background(t.acc, in: t.shape())
                         }
                         EntryCard()
-                        HistoryView()
                     }
                     .padding(.horizontal, 16)
                     .padding(.top, 10)

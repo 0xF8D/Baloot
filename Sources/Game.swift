@@ -104,6 +104,17 @@ final class Game: ObservableObject {
         asking = nil
     }
 
+    /// زر المضاعفة الدوّار: دبل ← ثري ← فور ← قهوة ← (يرجع) دبل. وزر «عادي» لحاله يرجّعها.
+    func cycleMult() {
+        switch mult {
+        case .normal: mult = .double
+        case .double: mult = .triple
+        case .triple: mult = .four
+        case .four:   mult = .qahwa
+        case .qahwa:  mult = .double
+        }
+    }
+
     /// أول فريق ياخذ مشروع بالجولة، والباقي له تلقائي (إلا البلوت والكبوت: لصاحبها دايما)
     var projTeam: Team? {
         projs.first { $0.proj != .baloot && $0.proj != .kab }?.team

@@ -2,9 +2,25 @@
 // الشاشة الرئيسية
 
 import SwiftUI
+import UIKit
 
 /// يثبّت اتجاه «+٢٠» داخل النص العربي
 func plus(_ v: Int) -> String { "\u{2066}+\(AR.n(v))\u{2069}" }
+
+/// يفتح شيت المشاركة في الآيفون بعناصر جاهزة
+func shareItems(_ items: [Any]) {
+    guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first,
+          let root = scene.windows.first(where: { $0.isKeyWindow })?.rootViewController else { return }
+    var top: UIViewController = root
+    while let p = top.presentedViewController { top = p }
+    let vc = UIActivityViewController(activityItems: items, applicationActivities: nil)
+    if let pop = vc.popoverPresentationController {
+        pop.sourceView = top.view
+        pop.sourceRect = CGRect(x: top.view.bounds.midX, y: top.view.bounds.midY, width: 0, height: 0)
+        pop.permittedArrowDirections = []
+    }
+    top.present(vc, animated: true)
+}
 
 // MARK: - الهيدر
 
@@ -348,7 +364,37 @@ struct EntryCard: View {
                 }
             }
 
-            Seg(items: Mult.allCases.map { ($0, $0.label) }, selected: game.mult) { game.mult = $0 }
+            HStack(spacing: 8) {
+                // عادي (زر لحاله، يرجّع المضاعفة) — على اليمين
+                Button {
+                    Haptic.tap()
+                    withAnimation(.easeOut(duration: 0.15)) { game.mult = .normal }
+                } label: {
+                    Text("عادي")
+                        .font(t.heavy(16))
+                        .foregroundStyle(game.mult == .normal ? t.accInk : t.ink)
+                        .frame(maxWidth: .infinity, minHeight: 46)
+                        .background(game.mult == .normal ? t.acc : t.field, in: t.shape())
+                        .overlay(t.shape().stroke(game.mult == .normal ? t.acc : t.line,
+                                                  lineWidth: game.mult == .normal ? 1.5 : 1))
+                }
+                .buttonStyle(.plain)
+
+                // المضاعفة الدوّارة: دبل ← ثري ← فور ← قهوة
+                Button {
+                    Haptic.tap()
+                    withAnimation(.easeOut(duration: 0.15)) { game.cycleMult() }
+                } label: {
+                    let on = game.mult != .normal
+                    Text(on ? game.mult.label : "دبل")
+                        .font(t.heavy(16))
+                        .foregroundStyle(on ? t.accInk : t.ink)
+                        .frame(maxWidth: .infinity, minHeight: 46)
+                        .background(on ? t.acc : t.field, in: t.shape())
+                        .overlay(t.shape().stroke(on ? t.acc : t.line, lineWidth: on ? 1.5 : 1))
+                }
+                .buttonStyle(.plain)
+            }
 
             Button(action: record) {
                 HStack {
@@ -366,6 +412,29 @@ struct EntryCard: View {
                     }
                 )
                 .opacity(game.canRecord ? 1 : 0.6)
+            }
+            .buttonStyle(.plain)
+
+            // مشاركة الجولة (تحت زر التسجيل)
+            Button {
+                Haptic.tap()
+                let us = game.teamUs.isEmpty ? "لنا" : game.teamUs
+                let them = game.teamThem.isEmpty ? "لهم" : game.teamThem
+                let head = "بلوت — \(us) \(AR.n(game.usTotal)) · \(them) \(AR.n(game.themTotal))"
+                let log = game.rounds.enumerated()
+                    .map { "\(AR.n($0.offset + 1)). \($0.element.note) — \(AR.n($0.element.us)) / \(AR.n($0.element.them))" }
+                    .joined(separator: "\n")
+                shareItems([head + (log.isEmpty ? "" : "\n\n" + log)])
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "square.and.arrow.up").font(.system(size: 16, weight: .bold))
+                    Text("مشاركة الجولة").font(t.head(20))
+                }
+                .frame(maxWidth: .infinity)
+                .frame(height: 48)
+                .foregroundStyle(t.ink)
+                .background(t.field, in: t.shape())
+                .overlay(t.shape().stroke(t.line, lineWidth: 1.5))
             }
             .buttonStyle(.plain)
         }
@@ -456,12 +525,12 @@ struct HistoryView: View {
             .padding(.horizontal, 4)
 
             HStack(spacing: 8) {
-                Text("#").frame(width: 22, alignment: .leading)
+                Text("#").frame(width: 24, alignment: .leading)
                 Text("الجولة").frame(maxWidth: .infinity, alignment: .leading)
-                Text("لنا").frame(width: 44)
-                Text("لهم").frame(width: 44)
+                Text("لنا").frame(width: 50)
+                Text("لهم").frame(width: 50)
             }
-            .font(t.heavy(12))
+            .font(t.heavy(13))
             .foregroundStyle(t.sub)
             .padding(.horizontal, 12)
 
@@ -476,16 +545,16 @@ struct HistoryView: View {
             ForEach(items, id: \.element.id) { item in
                 let first = item.offset == game.rounds.count - 1
                 HStack(spacing: 8) {
-                    Text(AR.n(item.offset + 1)).foregroundStyle(t.sub).frame(width: 22, alignment: .leading)
-                    Text(item.element.note).lineLimit(1).minimumScaleFactor(0.75)
+                    Text(AR.n(item.offset + 1)).font(t.heavy(14)).foregroundStyle(t.sub).frame(width: 24, alignment: .leading)
+                    Text(item.element.note).lineLimit(1).minimumScaleFactor(0.8)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    Text(AR.n(item.element.us)).font(t.num(18)).foregroundStyle(t.acc).frame(width: 44)
-                    Text(AR.n(item.element.them)).font(t.num(18)).frame(width: 44)
+                    Text(AR.n(item.element.us)).font(t.num(21)).foregroundStyle(t.acc).frame(width: 50)
+                    Text(AR.n(item.element.them)).font(t.num(21)).foregroundStyle(t.ink).frame(width: 50)
                 }
-                .font(first ? t.heavy(14) : t.body(14))
+                .font(first ? t.heavy(16) : t.heavy(15))
                 .foregroundStyle(t.ink)
                 .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .padding(.vertical, 11)
                 .background(first ? t.card : Color.clear, in: t.shape())
                 .overlay { if first { t.shape().stroke(t.alt, lineWidth: 1.5) } }
                 .overlay(alignment: .bottom) {
