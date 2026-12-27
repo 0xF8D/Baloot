@@ -16,7 +16,7 @@ struct IntroView: View {
     var body: some View {
         let t = Theme.of(kind)
         let gold = LinearGradient(colors: [t.logoText, t.logoFrame], startPoint: .top, endPoint: .bottom)
-        let title = Text("بلوت").font(.custom(t.headFont, size: 84))
+        let title = Text("شيريا").font(.custom(t.headFont, size: 84))
 
         ZStack {
             t.logoBg.ignoresSafeArea()
@@ -101,7 +101,7 @@ struct IntroView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { Haptic.tap() }
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) { finish() }
         }
-        .accessibilityLabel("بلوت")
+        .accessibilityLabel("شيريا")
     }
 
     private func finish() {

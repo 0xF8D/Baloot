@@ -1,9 +1,9 @@
 {
-  "name": "بلوت — 0xF8D",
+  "name": "شيريا — 0xF8D",
   "identifier": "com.f8d.baloot.source",
   "apps": [
     {
-      "name": "بلوت",
+      "name": "شيريا",
       "bundleIdentifier": "com.f8d.baloot",
       "developerName": "0xF8D & Voidenns",
       "subtitle": "حاسبة البلوت الشعبية",

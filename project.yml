@@ -26,7 +26,7 @@ targets:
     info:
       path: Config/Info.plist
       properties:
-        CFBundleDisplayName: "بلوت"
+        CFBundleDisplayName: "شيريا"
         CFBundleDevelopmentRegion: ar
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
