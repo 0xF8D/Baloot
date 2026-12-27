@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بلوت — بث مباشر</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Tajawal',sans-serif;}
+body{background:#16130E;color:#F3EAD7;min-height:100vh;padding:20px 14px 40px;}
+.wrap{max-width:460px;margin:0 auto;}
+.hd{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px;}
+.hd .d{width:12px;height:12px;background:#C9A659;transform:rotate(45deg);}
+.hd h1{font-size:30px;font-weight:900;color:#F3EAD7;}
+.live{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:800;color:#7CC98B;margin-bottom:16px;}
+.live .dot{width:9px;height:9px;border-radius:50%;background:#7CC98B;animation:p 1.2s infinite;}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.25}}
+.board{display:flex;gap:10px;}
+.col{flex:1;background:#1E1912;border:1px solid #3A2F1E;border-radius:16px;padding:16px 10px;text-align:center;}
+.col .nm{font-size:15px;font-weight:900;color:#C9A659;}
+.col .sub{font-size:11px;color:#8C7F63;min-height:14px;}
+.col .tot{font-size:58px;font-weight:900;line-height:1.05;color:#F3EAD7;}
+.us .tot{color:#E7C66B;}
+tableWrap{display:block;}
+.log{margin-top:16px;background:#1E1912;border:1px solid #3A2F1E;border-radius:16px;overflow:hidden;}
+.log .hr{display:flex;padding:10px 14px;font-size:13px;font-weight:800;color:#8C7F63;border-bottom:1px solid #3A2F1E;}
+.rr{display:flex;align-items:center;padding:11px 14px;font-size:16px;border-bottom:1px solid #2A2114;}
+.rr:last-child{border-bottom:none;}
+.rr .i{width:26px;color:#8C7F63;font-weight:800;}
+.rr .nt{flex:1;font-weight:700;}
+.rr .v{width:52px;text-align:center;font-weight:900;}
+.rr .v.us{color:#E7C66B;}
+.win{margin-top:16px;text-align:center;background:#2A1412;border:1px solid #7A1F1D;border-radius:16px;padding:20px;}
+.win .b{font-size:40px;}
+.win h2{font-size:26px;font-weight:900;color:#F3EAD7;margin-top:4px;}
+.msg{text-align:center;color:#8C7F63;padding:40px 10px;font-weight:700;}
+.foot{text-align:center;color:#6B5F47;font-size:12px;margin-top:20px;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd"><span class="d"></span><h1>بلوت</h1><span class="d"></span></div>
+  <div class="live"><span class="dot"></span><span id="state">يتصل…</span></div>
+  <div id="content"><div class="msg">جاري التحميل…</div></div>
+  <div class="foot">مشاهدة فقط · عبر تطبيق بلوت</div>
+</div>
+
+<script>
+// ====== عدّل هذين السطرين بقيم مشروع Supabase حقك (نفس اللي في خطوتك) ======
+const SUPABASE_URL = "__SUPABASE_URL__";        // مثال: https://xxxx.supabase.co
+const SUPABASE_ANON = "__SUPABASE_ANON_KEY__";  // المفتاح العام (anon)
+// =======================================================================
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar = n => new Intl.NumberFormat('ar-EG').format(n);
+const code = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+
+async function tick(){
+  if(!code){ document.getElementById('content').innerHTML='<div class="msg">ما فيه كود. افتح الرابط من زر المشاركة في التطبيق.</div>'; return; }
+  try{
+    const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/baloot_get', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON,'Authorization':'Bearer '+SUPABASE_ANON},
+      body: JSON.stringify({p_code: code})
+    });
+    const data = await res.json();
+    if(!data || !data.state){ document.getElementById('state').textContent='ما لقينا الصكّة (تأكد من الكود)'; return; }
+    render(data.state);
+    document.getElementById('state').textContent='محدّث الآن';
+  }catch(e){ document.getElementById('state').textContent='تعذّر الاتصال'; }
+}
+
+function render(s){
+  const us = s.teamUs || 'لنا', them = s.teamThem || 'لهم';
+  const rounds = s.rounds || [];
+  let rows = rounds.map((r,i)=>`<div class="rr"><span class="i">${ar(i+1)}</span><span class="nt">${esc(r.note||'')}</span><span class="v us">${ar(r.us)}</span><span class="v">${ar(r.them)}</span></div>`).join('');
+  if(!rows) rows = '<div class="msg" style="padding:22px">لسه ما بدأت الجولات</div>';
+  let win = '';
+  if(s.over){ const w = s.winner==='them'? them : us; win = `<div class="win"><div class="b">🏆</div><h2>فاز ${esc(w)}</h2></div>`; }
+  document.getElementById('content').innerHTML = `
+    <div class="board">
+      <div class="col us"><div class="nm">${esc(us)}</div><div class="sub">لنا</div><div class="tot">${ar(s.us||0)}</div></div>
+      <div class="col"><div class="nm">${esc(them)}</div><div class="sub">لهم</div><div class="tot">${ar(s.them||0)}</div></div>
+    </div>
+    ${win}
+    <div class="log"><div class="hr"><span class="i" style="width:26px">#</span><span class="nt">الجولة</span><span class="v">لنا</span><span class="v">لهم</span></div>${rows}</div>`;
+}
+
+tick();
+setInterval(tick, 1500);
+</script>
+</body>
+</html>

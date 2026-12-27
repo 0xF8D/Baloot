@@ -201,6 +201,7 @@ final class Game: ObservableObject {
         asking = nil
         mult = .normal
         stampClosed = false
+        pushLive()
         return true
     }
 
@@ -208,6 +209,7 @@ final class Game: ObservableObject {
         guard !rounds.isEmpty else { return }
         rounds.removeLast()
         stampClosed = false
+        pushLive()
     }
 
     func reset() {
@@ -217,6 +219,54 @@ final class Game: ObservableObject {
         asking = nil
         mult = .normal
         stampClosed = false
+        pushLive()
+    }
+
+    // MARK: - المشاركة (بث مباشر للنشرة على الموقع)
+
+    @Published var isSharing = false { didSet { save() } }
+    @Published var shareCode = "" { didSet { save() } }
+
+    /// سرّ الكتابة لهذا الجهاز (محد يعدّل صكّتك بدونه). عام القراءة بالكود بس.
+    private var shareSecret: String {
+        if let s = UserDefaults.standard.string(forKey: "baloot.share.secret") { return s }
+        let s = UUID().uuidString
+        UserDefaults.standard.set(s, forKey: "baloot.share.secret")
+        return s
+    }
+
+    private func randomCode() -> String {
+        let a = Array("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
+        return String((0..<4).map { _ in a.randomElement()! })
+    }
+
+    /// يبدأ البث ويرجّع الكود
+    @discardableResult
+    func startShare() -> String {
+        if shareCode.isEmpty { shareCode = randomCode() }
+        isSharing = true
+        pushLive()
+        return shareCode
+    }
+
+    func stopShare() { isSharing = false }
+
+    /// رابط المشاهدة (على موقعك)
+    var shareLink: String { BalootCloud.liveBase + "?c=" + shareCode }
+
+    private func liveState() -> [String: Any] {
+        [
+            "teamUs": teamUs, "teamThem": teamThem,
+            "us": usTotal, "them": themTotal,
+            "target": Game.target, "over": isOver,
+            "winner": winner == .us ? "us" : (winner == .them ? "them" : ""),
+            "rounds": rounds.map { ["note": $0.note, "us": $0.us, "them": $0.them] }
+        ]
+    }
+
+    func pushLive() {
+        guard isSharing, !shareCode.isEmpty, BalootCloud.configured else { return }
+        BalootCloud.push(code: shareCode, secret: shareSecret, state: liveState())
     }
 
     // MARK: دق الولد
@@ -240,13 +290,16 @@ final class Game: ObservableObject {
         var teamUs: String
         var teamThem: String
         var names: [String]
+        var isSharing: Bool? = false
+        var shareCode: String? = ""
     }
 
     private let key = "baloot.game.v1"
 
     private func save() {
         guard !loading else { return }
-        let s = Saved(rounds: rounds, teamUs: teamUs, teamThem: teamThem, names: names)
+        let s = Saved(rounds: rounds, teamUs: teamUs, teamThem: teamThem, names: names,
+                      isSharing: isSharing, shareCode: shareCode)
         if let d = try? JSONEncoder().encode(s) { UserDefaults.standard.set(d, forKey: key) }
     }
 
@@ -259,5 +312,7 @@ final class Game: ObservableObject {
         teamUs = s.teamUs
         teamThem = s.teamThem
         names = s.names
+        isSharing = s.isSharing ?? false
+        shareCode = s.shareCode ?? ""
     }
 }

@@ -14,6 +14,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Inject secrets
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            printf 'enum CloudSecrets {\n    static let url = "%s"\n    static let anonKey = "%s"\n}\n' "$SUPABASE_URL" "$SUPABASE_ANON_KEY" > Sources/CloudSecrets.swift
+            echo "secrets injected"
+          else
+            echo "no secrets — live sharing disabled in this build"
+          fi
+
       - name: Install tools
         run: brew install xcodegen
 

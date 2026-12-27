@@ -415,26 +415,33 @@ struct EntryCard: View {
             }
             .buttonStyle(.plain)
 
-            // مشاركة الجولة (تحت زر التسجيل)
+            // مشاركة الجولة (تحت زر التسجيل) — بث مباشر على الموقع
             Button {
                 Haptic.tap()
-                let us = game.teamUs.isEmpty ? "لنا" : game.teamUs
-                let them = game.teamThem.isEmpty ? "لهم" : game.teamThem
-                let head = "بلوت — \(us) \(AR.n(game.usTotal)) · \(them) \(AR.n(game.themTotal))"
-                let log = game.rounds.enumerated()
-                    .map { "\(AR.n($0.offset + 1)). \($0.element.note) — \(AR.n($0.element.us)) / \(AR.n($0.element.them))" }
-                    .joined(separator: "\n")
-                shareItems([head + (log.isEmpty ? "" : "\n\n" + log)])
+                if BalootCloud.configured {
+                    let code = game.startShare()
+                    shareItems(["تابع صكّة بلوت مباشرة 🔴\n\(game.shareLink)\nالكود: \(code)"])
+                } else {
+                    // بدون سيرفر: نشارك النشرة نص
+                    let us = game.teamUs.isEmpty ? "لنا" : game.teamUs
+                    let them = game.teamThem.isEmpty ? "لهم" : game.teamThem
+                    let head = "بلوت — \(us) \(AR.n(game.usTotal)) · \(them) \(AR.n(game.themTotal))"
+                    let log = game.rounds.enumerated()
+                        .map { "\(AR.n($0.offset + 1)). \($0.element.note) — \(AR.n($0.element.us)) / \(AR.n($0.element.them))" }
+                        .joined(separator: "\n")
+                    shareItems([head + (log.isEmpty ? "" : "\n\n" + log)])
+                }
             } label: {
                 HStack(spacing: 8) {
-                    Image(systemName: "square.and.arrow.up").font(.system(size: 16, weight: .bold))
-                    Text("مشاركة الجولة").font(t.head(20))
+                    Image(systemName: game.isSharing ? "dot.radiowaves.left.and.right" : "square.and.arrow.up")
+                        .font(.system(size: 16, weight: .bold))
+                    Text(game.isSharing ? "بث مباشر · كود \(game.shareCode)" : "مشاركة الجولة").font(t.head(20))
                 }
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)
-                .foregroundStyle(t.ink)
-                .background(t.field, in: t.shape())
-                .overlay(t.shape().stroke(t.line, lineWidth: 1.5))
+                .foregroundStyle(game.isSharing ? t.accInk : t.ink)
+                .background(game.isSharing ? t.acc : t.field, in: t.shape())
+                .overlay(t.shape().stroke(game.isSharing ? t.acc : t.line, lineWidth: 1.5))
             }
             .buttonStyle(.plain)
         }
