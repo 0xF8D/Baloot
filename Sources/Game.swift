@@ -309,7 +309,12 @@ final class Game: ObservableObject {
         return shareCode
     }
 
-    func stopShare() { isSharing = false }
+    func stopShare() {
+        if BalootCloud.configured, !shareCode.isEmpty {
+            BalootCloud.push(code: shareCode, secret: shareSecret, state: ["closed": true])
+        }
+        isSharing = false
+    }
 
     /// رابط المشاهدة (على موقعك)
     var shareLink: String { BalootCloud.liveBase + "?c=" + shareCode }
