@@ -98,6 +98,11 @@ final class Game: ObservableObject {
     @Published var mult: Mult = .normal
     @Published var stampClosed = false
 
+    /// الوضع السريع (نشرة يدوية): تدخل نقاط لنا/لهم مباشرة بدون أبناط
+    @Published var simple = false { didSet { save() } }
+    @Published var manualUs = ""
+    @Published var manualThem = ""
+
     private var loading = false
 
     init() { load() }
@@ -110,7 +115,19 @@ final class Game: ObservableObject {
 
     var abnatValue: Int { min(totalAbnat, max(0, Int(abnat) ?? 0)) }
     var kabTeam: Team? { projs.first(where: { $0.proj == .kab })?.team }
-    var canRecord: Bool { !abnat.isEmpty || kabTeam != nil }
+    var canRecord: Bool { simple ? (!manualUs.isEmpty || !manualThem.isEmpty) : (!abnat.isEmpty || kabTeam != nil) }
+
+    /// ينظّف رقم (عربي→إنجليزي، ٣ خانات)
+    static func cleanDigits(_ s: String) -> String {
+        let map: [Character: Character] = ["٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4",
+                                           "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9"]
+        return String(s.compactMap { c -> Character? in
+            if let m = map[c] { return m }
+            return c.isASCII && c.isNumber ? c : nil
+        }.prefix(3))
+    }
+    func setManualUs(_ s: String) { let d = Self.cleanDigits(s); if d != manualUs { manualUs = d } }
+    func setManualThem(_ s: String) { let d = Self.cleanDigits(s); if d != manualThem { manualThem = d } }
 
     func setMode(_ m: Mode) {
         mode = m
@@ -167,6 +184,7 @@ final class Game: ObservableObject {
     }
 
     func preview() -> (us: Int, them: Int) {
+        if simple { return (Int(manualUs) ?? 0, Int(manualThem) ?? 0) }
         let sun = mode == .sun
         let full = sun ? 26 : 16
         var pu = 0, pt = 0
@@ -199,6 +217,7 @@ final class Game: ObservableObject {
     }
 
     func note() -> String {
+        if simple { return "نشرة" }
         var parts = [mode == .sun ? "صن" : "حكم"]
         for e in projs { parts.append("\(e.proj.label) \(e.team == .us ? "لنا" : "لهم")") }
         if mult != .normal { parts.append(mult.label) }
@@ -211,6 +230,8 @@ final class Game: ObservableObject {
         let r = preview()
         rounds.append(Round(us: r.us, them: r.them, note: note()))
         abnat = ""
+        manualUs = ""
+        manualThem = ""
         projs = []
         asking = nil
         mult = .normal
@@ -321,6 +342,7 @@ final class Game: ObservableObject {
         var names: [String]
         var isSharing: Bool? = false
         var shareCode: String? = ""
+        var simple: Bool? = false
     }
 
     private let key = "baloot.game.v1"
@@ -334,7 +356,7 @@ final class Game: ObservableObject {
     private func save() {
         guard !loading else { return }
         let s = Saved(rounds: rounds, teamUs: teamUs, teamThem: teamThem, names: names,
-                      isSharing: isSharing, shareCode: shareCode)
+                      isSharing: isSharing, shareCode: shareCode, simple: simple)
         if let d = try? JSONEncoder().encode(s) { UserDefaults.standard.set(d, forKey: key) }
     }
 
@@ -351,5 +373,6 @@ final class Game: ObservableObject {
         names = s.names
         isSharing = s.isSharing ?? false
         shareCode = s.shareCode ?? ""
+        simple = s.simple ?? false
     }
 }

@@ -297,6 +297,15 @@ struct EntryCard: View {
     var body: some View {
         let p = game.preview()
         VStack(spacing: 8) {
+            // وضع الإدخال: حسبة الأبناط أو سريع (نشرة يدوية)
+            Seg(items: [(false, "حسبة الأبناط"), (true, "سريع")], selected: game.simple) { game.simple = $0 }
+
+            if game.simple {
+                HStack(spacing: 8) {
+                    manualField("لنا", text: Binding(get: { game.manualUs }, set: { game.setManualUs($0) }))
+                    manualField("لهم", text: Binding(get: { game.manualThem }, set: { game.setManualThem($0) }))
+                }
+            } else {
             HStack(spacing: 8) {
                 Seg(items: [(Mode.sun, "صن"), (Mode.hokm, "حكم")], selected: game.mode) { game.setMode($0) }
                 Seg(items: [(Team.us, "اشترينا"), (Team.them, "اشتروا")], selected: game.buyer) { game.buyer = $0 }
@@ -395,6 +404,7 @@ struct EntryCard: View {
                 }
                 .buttonStyle(.plain)
             }
+            } // نهاية وضع حسبة الأبناط
 
             Button(action: record) {
                 HStack {
@@ -504,6 +514,23 @@ struct EntryCard: View {
                 }
             }
         }
+    }
+
+    private func manualField(_ title: String, text: Binding<String>) -> some View {
+        HStack(spacing: 8) {
+            Text(title).font(t.heavy(13)).foregroundStyle(t.sub)
+            TextField("٠", text: text)
+                .keyboardType(.numberPad)
+                .focused($focused)
+                .font(t.num(24))
+                .foregroundStyle(t.ink)
+                .multilineTextAlignment(.trailing)
+        }
+        .padding(.horizontal, 12)
+        .frame(height: 46)
+        .background(t.field, in: t.shape())
+        .overlay(t.shape().stroke(t.acc, lineWidth: 1.5))
+        .onTapGesture { focused = true }
     }
 
     private func record() {
