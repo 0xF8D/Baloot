@@ -104,16 +104,16 @@ struct Theme {
                          gearColor: Color(hex: 0x1A1A1A), gearBg: Color(hex: 0x1A1A1A, alpha: 0.06))
         case .sadu:
             return Theme(kind: k,
-                         bg: Color(hex: 0xF4EBDC), card: Color(hex: 0xFBF5EA), field: Color(hex: 0xF4EBDC),
-                         ink: Color(hex: 0x1C1410), sub: Color(hex: 0x6E3A2E), line: Color(hex: 0xCDB596),
-                         acc: Color(hex: 0x7E1F1A), accInk: Color(hex: 0xFBF5EA),
-                         alt: Color(hex: 0x1C1410), altInk: Color(hex: 0xFBF5EA), gold: Color(hex: 0xB8913F),
-                         headFont: FontName.reem, numFont: FontName.reem,
+                         bg: Color(hex: 0xF4F1E6), card: Color(hex: 0xFFFFFF), field: Color(hex: 0xECEADC),
+                         ink: Color(hex: 0x26281A), sub: Color(hex: 0x6B6A4A), line: Color(hex: 0xE1DDC9),
+                         acc: Color(hex: 0x5E6B3A), accInk: Color(hex: 0xFFFFFF),
+                         alt: Color(hex: 0x26281A), altInk: Color(hex: 0xF4F1E6), gold: Color(hex: 0xC9A24F),
+                         headFont: FontName.cairo, numFont: FontName.tajawalHeavy,
                          bodyFont: FontName.tajawal, bodyHeavy: FontName.tajawalHeavy,
-                         r: 3, R: 4, leaf: false,
-                         logoBg: Color(hex: 0x4E1210), logoFrame: Color(hex: 0xD4B06A), logoText: Color(hex: 0xF1DDA4),
-                         stamp: Color(hex: 0x7E1F1A),
-                         gearColor: Color(hex: 0xFBF5EA), gearBg: Color.black.opacity(0.18))
+                         r: 12, R: 20, leaf: false,
+                         logoBg: Color(hex: 0x26281A), logoFrame: Color(hex: 0xC9A24F), logoText: Color(hex: 0xEFE6C8),
+                         stamp: Color(hex: 0x5E6B3A),
+                         gearColor: Color(hex: 0x5E6B3A), gearBg: Color(hex: 0x5E6B3A, alpha: 0.09))
         case .qahwa:
             return Theme(kind: k,
                          bg: Color(hex: 0xF6EDE0), card: Color(hex: 0xFCF6EC), field: Color(hex: 0xF6EDE0),

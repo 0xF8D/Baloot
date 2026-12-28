@@ -59,22 +59,19 @@ struct HeaderView: View {
             }
         case .sadu:
             VStack(spacing: 0) {
+                ZigzagStrip(size: 10, fg: Color(hex: 0xC9A24F), bg: Color(hex: 0x5E6B3A))
                 HStack(spacing: 10) {
                     BalootMark(kind: .sadu, size: 42)
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("شيريا").font(t.head(30)).foregroundStyle(Color(hex: 0xFBF5EA)).lineLimit(1).minimumScaleFactor(0.7)
-                        Text("الصكّة على ١٥٢").font(t.heavy(11)).tracking(1.5).foregroundStyle(Color(hex: 0xE0C58A))
+                        Text("شيريا").font(t.head(30)).foregroundStyle(t.ink).lineLimit(1).minimumScaleFactor(0.7)
+                        Text("الصكّة على ١٥٢").font(t.heavy(11)).tracking(1.5).foregroundStyle(t.gold)
                     }
                     Spacer()
                     gear
                 }
                 .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(Color(hex: 0x7E1F1A).ignoresSafeArea(edges: .top))
-                Rectangle().fill(Color(hex: 0x1C1410)).frame(height: 3)
-                ZigzagStrip(size: 12, fg: Color(hex: 0x7E1F1A), bg: Color(hex: 0xF4EBDC))
-                DotsStrip(height: 8, dot: Color(hex: 0xF4EBDC), bg: Color(hex: 0x1C1410))
-                Rectangle().fill(Color(hex: 0xB8913F)).frame(height: 2)
+                .padding(.vertical, 10)
+                Rectangle().fill(t.line).frame(height: 1)
             }
         case .qahwa:
             VStack(spacing: 0) {
