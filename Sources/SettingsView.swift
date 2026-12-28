@@ -56,7 +56,7 @@ struct SettingsView: View {
                                 .overlay(t.shape().stroke(t.line, lineWidth: 1))
                             HStack(spacing: 8) {
                                 action("نسخ الرابط", t) { UIPasteboard.general.string = game.shareLink }
-                                action("رابط جديد", t) { game.shareCode = ""; game.startShare() }
+                                action("رابط جديد", t) { game.newShareLink() }
                                 action("إيقاف البث", t) { game.stopShare() }
                             }
                         }

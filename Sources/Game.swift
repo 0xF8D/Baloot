@@ -316,6 +316,15 @@ final class Game: ObservableObject {
         isSharing = false
     }
 
+    /// رابط جديد: يبطّل الرابط القديم (يصير غير صالح للمشاهدين) ويولّد كود جديد
+    func newShareLink() {
+        if BalootCloud.configured, !shareCode.isEmpty {
+            BalootCloud.push(code: shareCode, secret: shareSecret, state: ["invalid": true])
+        }
+        shareCode = ""
+        startShare()
+    }
+
     /// رابط المشاهدة (على موقعك)
     var shareLink: String { BalootCloud.liveBase + "?c=" + shareCode }
 
