@@ -10,9 +10,9 @@
 
 <br>
 
-[![Download](https://img.shields.io/badge/Download-Baloot.ipa-C9A659?style=for-the-badge&labelColor=16130E)](https://github.com/0xF8D/Baloot/releases/download/latest/Baloot.ipa)
+[![Download](https://img.shields.io/badge/Download-Baloot.ipa-C9A659?style=for-the-badge&labelColor=16130E)](https://github.com/0xF8D/Shariya/releases/download/latest/Baloot.ipa)
 &nbsp;
-[![Version](https://img.shields.io/github/v/release/0xF8D/Baloot?filter=v*&style=for-the-badge&label=Version&color=7A1F1D&labelColor=16130E)](https://github.com/0xF8D/Baloot/releases)
+[![Version](https://img.shields.io/github/v/release/0xF8D/Shariya?filter=v*&style=for-the-badge&label=Version&color=7A1F1D&labelColor=16130E)](https://github.com/0xF8D/Shariya/releases)
 
 ![iOS](https://img.shields.io/badge/iOS-16+-F3EAD7?style=flat-square&labelColor=16130E)
 ![iPhone & iPad](https://img.shields.io/badge/iPhone_&_iPad-✓-F3EAD7?style=flat-square&labelColor=16130E)
@@ -83,14 +83,14 @@
 
 ## ✦ التثبيت
 
-1. حمّل **[Baloot.ipa](https://github.com/0xF8D/Baloot/releases/download/latest/Baloot.ipa)**
+1. حمّل **[Baloot.ipa](https://github.com/0xF8D/Shariya/releases/download/latest/Baloot.ipa)**
 2. ثبته بأي برنامج تثبيت (AltStore أو SideStore أو Sideloadly)
 3. ولما ينزل تحديث، ثبّته **فوق القديم** وصكّتك ما تروح
 
 **مصدر AltStore / SideStore** (التحديثات توصلك بضغطة):
 
 ```
-https://raw.githubusercontent.com/0xF8D/Baloot/main/apps.json
+https://raw.githubusercontent.com/0xF8D/Shariya/main/apps.json
 ```
 
 <br>
@@ -169,7 +169,7 @@ https://raw.githubusercontent.com/0xF8D/Baloot/main/apps.json
 - **Three themes:** Luxury, Sadu, Qahwa, and the app icon changes with them
 - **Private:** no accounts, no internet, no ads
 
-[Download the latest IPA](https://github.com/0xF8D/Baloot/releases/download/latest/Baloot.ipa) and sideload it with AltStore, SideStore or Sideloadly.
+[Download the latest IPA](https://github.com/0xF8D/Shariya/releases/download/latest/Baloot.ipa) and sideload it with AltStore, SideStore or Sideloadly.
 
 </details>
 
