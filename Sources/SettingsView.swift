@@ -19,6 +19,25 @@ struct SettingsView: View {
                         action("صكّة جديدة", t) { game.reset(); dismiss() }
                     }
 
+                    NavigationLink {
+                        HistoryGamesView()
+                    } label: {
+                        HStack {
+                            Text("صكاتي السابقة 📜").font(t.head(21))
+                            Spacer()
+                            if !game.archived.isEmpty {
+                                Text(AR.n(game.archived.count)).font(t.heavy(14)).foregroundStyle(t.sub)
+                            }
+                            Image(systemName: "chevron.forward").font(.system(size: 15, weight: .bold))
+                        }
+                        .padding(.horizontal, 18)
+                        .frame(height: 54)
+                        .foregroundStyle(t.ink)
+                        .background(t.field, in: t.shape())
+                        .overlay(t.shape().stroke(t.line, lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+
                     VStack(alignment: .leading, spacing: 8) {
                         label("الثيم", t)
                         HStack(spacing: 8) {

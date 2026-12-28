@@ -67,11 +67,25 @@ struct Round: Codable, Identifiable, Equatable {
     var note: String
 }
 
+/// صكّة سابقة محفوظة (صكاتي السابقة)
+struct ArchivedGame: Codable, Identifiable {
+    var id = UUID()
+    var date: Date
+    var teamUs: String
+    var teamThem: String
+    var usTotal: Int
+    var themTotal: Int
+    var winner: String   // "us" / "them" / "" (ما خلصت)
+    var rounds: [Round]
+}
+
 final class Game: ObservableObject {
     static let shared = Game()
     static let target = 152
 
     @Published var rounds: [Round] = [] { didSet { save() } }
+    /// صكاتي السابقة (مخزّنة محلياً)
+    @Published var archived: [ArchivedGame] = [] { didSet { saveArchive() } }
     @Published var teamUs: String = "" { didSet { save() } }
     @Published var teamThem: String = "" { didSet { save() } }
     @Published var names: [String] = [] { didSet { save() } }
@@ -213,6 +227,7 @@ final class Game: ObservableObject {
     }
 
     func reset() {
+        archiveCurrent()
         rounds = []
         abnat = ""
         projs = []
@@ -221,6 +236,20 @@ final class Game: ObservableObject {
         stampClosed = false
         pushLive()
     }
+
+    /// يحفظ الصكّة الحالية في «صكاتي السابقة» (لو فيها جولات)
+    func archiveCurrent() {
+        guard !rounds.isEmpty else { return }
+        let g = ArchivedGame(date: Date(),
+                             teamUs: teamUs, teamThem: teamThem,
+                             usTotal: usTotal, themTotal: themTotal,
+                             winner: isOver ? (winner == .them ? "them" : "us") : "",
+                             rounds: rounds)
+        archived.insert(g, at: 0)
+        if archived.count > 100 { archived = Array(archived.prefix(100)) }
+    }
+
+    func deleteArchived(_ id: UUID) { archived.removeAll { $0.id == id } }
 
     // MARK: - المشاركة (بث مباشر للنشرة على الموقع)
 
@@ -295,6 +324,12 @@ final class Game: ObservableObject {
     }
 
     private let key = "baloot.game.v1"
+    private let archiveKey = "baloot.archive.v1"
+
+    private func saveArchive() {
+        guard !loading else { return }
+        if let d = try? JSONEncoder().encode(archived) { UserDefaults.standard.set(d, forKey: archiveKey) }
+    }
 
     private func save() {
         guard !loading else { return }
@@ -306,6 +341,8 @@ final class Game: ObservableObject {
     private func load() {
         loading = true
         defer { loading = false }
+        if let ad = UserDefaults.standard.data(forKey: archiveKey),
+           let a = try? JSONDecoder().decode([ArchivedGame].self, from: ad) { archived = a }
         guard let d = UserDefaults.standard.data(forKey: key),
               let s = try? JSONDecoder().decode(Saved.self, from: d) else { return }
         rounds = s.rounds

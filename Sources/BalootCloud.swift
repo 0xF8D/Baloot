@@ -6,7 +6,7 @@ import Foundation
 
 enum BalootCloud {
     /// رابط صفحة المشاهدة على موقعك (عدّله لو غيّرت المسار)
-    static let liveBase = "https://0xf8d.com/baloot/live.html"
+    static let liveBase = "https://0xf8d.com/shariya/live.html"
 
     static var configured: Bool { !CloudSecrets.url.isEmpty && !CloudSecrets.anonKey.isEmpty }
 
