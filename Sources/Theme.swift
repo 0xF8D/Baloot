@@ -96,7 +96,7 @@ struct Theme {
                          ink: Color(hex: 0x1A1A1A), sub: Color(hex: 0x6E6E6E), line: Color(hex: 0xD2D2D2),
                          acc: Color(hex: 0x1A1A1A), accInk: Color(hex: 0xF4F4F4),
                          alt: Color(hex: 0xA8823A), altInk: Color(hex: 0x1A1A1A), gold: Color(hex: 0xA8823A),
-                         headFont: FontName.ruqaa, numFont: FontName.amiri,
+                         headFont: FontName.cairo, numFont: FontName.tajawalHeavy,
                          bodyFont: FontName.tajawal, bodyHeavy: FontName.tajawalHeavy,
                          r: 10, R: 16, leaf: false,
                          logoBg: Color(hex: 0x1A1A1A), logoFrame: Color(hex: 0xC9A659), logoText: Color(hex: 0xF3E4BC),

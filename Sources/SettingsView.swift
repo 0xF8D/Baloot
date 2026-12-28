@@ -85,18 +85,6 @@ struct SettingsView: View {
                                 .accessibilityAddTraits(prefs.theme == k ? .isSelected : [])
                             }
                         }
-                        HStack(spacing: 12) {
-                            BalootMark(kind: prefs.theme, size: 56)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("أيقونة التطبيق").font(t.heavy(14)).foregroundStyle(t.ink)
-                                Text(iconChanged ? "✓ تغيّرت أيقونة التطبيق" : "تتغير تلقائياً مع الثيم")
-                                    .font(t.body(12)).foregroundStyle(t.sub)
-                            }
-                            Spacer()
-                        }
-                        .padding(12)
-                        .background(t.field, in: t.shape())
-                        .overlay(t.shape().stroke(iconChanged ? t.alt : t.line, lineWidth: 1))
                     }
 
                     NavigationLink {

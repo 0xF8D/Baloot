@@ -297,7 +297,7 @@ final class Game: ObservableObject {
 
     private func randomCode() -> String {
         let a = Array("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
-        return String((0..<4).map { _ in a.randomElement()! })
+        return String((0..<8).map { _ in a.randomElement()! })
     }
 
     /// يبدأ البث ويرجّع الكود

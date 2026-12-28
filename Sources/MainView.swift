@@ -446,9 +446,9 @@ struct EntryCard: View {
                 }
             } label: {
                 HStack(spacing: 8) {
-                    Image(systemName: game.isSharing ? "dot.radiowaves.left.and.right" : "square.and.arrow.up")
+                    Image(systemName: "dot.radiowaves.left.and.right")
                         .font(.system(size: 16, weight: .bold))
-                    Text(game.isSharing ? "بث مباشر · كود \(game.shareCode)" : "شارك التسجيلة").font(t.head(20))
+                    Text("شارك النشرة المباشرة").font(t.head(20))
                 }
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)
