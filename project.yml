@@ -28,6 +28,7 @@ targets:
       properties:
         CFBundleDisplayName: "شيريا"
         CFBundleDevelopmentRegion: ar
+        ITSAppUsesNonExemptEncryption: false
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen:
