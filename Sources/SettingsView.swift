@@ -2,6 +2,7 @@
 // الإعدادات ودق الولد
 
 import SwiftUI
+import UIKit
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
@@ -37,6 +38,29 @@ struct SettingsView: View {
                         .overlay(t.shape().stroke(t.line, lineWidth: 1))
                     }
                     .buttonStyle(.plain)
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        label("وضع الإدخال", t)
+                        Seg(items: [(false, "حسبة الأبناط"), (true, "سريع")], selected: game.simple) { game.simple = $0 }
+                    }
+
+                    if game.isSharing && !game.shareCode.isEmpty {
+                        VStack(alignment: .leading, spacing: 8) {
+                            label("رابط التسجيلة (بث مباشر)", t)
+                            Text(game.shareLink)
+                                .font(t.body(12)).foregroundStyle(t.sub)
+                                .lineLimit(1).truncationMode(.middle)
+                                .padding(.horizontal, 12).frame(height: 40, alignment: .leading)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(t.field, in: t.shape())
+                                .overlay(t.shape().stroke(t.line, lineWidth: 1))
+                            HStack(spacing: 8) {
+                                action("نسخ الرابط", t) { UIPasteboard.general.string = game.shareLink }
+                                action("رابط جديد", t) { game.shareCode = ""; game.startShare() }
+                                action("إيقاف البث", t) { game.stopShare() }
+                            }
+                        }
+                    }
 
                     VStack(alignment: .leading, spacing: 8) {
                         label("الثيم", t)

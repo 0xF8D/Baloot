@@ -65,6 +65,7 @@ struct Round: Codable, Identifiable, Equatable {
     var us: Int
     var them: Int
     var note: String
+    var secs: Int? = nil   // مدة الكبّة بالثواني
 }
 
 /// صكّة سابقة محفوظة (صكاتي السابقة)
@@ -102,6 +103,9 @@ final class Game: ObservableObject {
     @Published var simple = false { didSet { save() } }
     @Published var manualUs = ""
     @Published var manualThem = ""
+
+    /// توقيت الكبّة الحالية — يبدأ ويصفّر مع كل تسجيل
+    @Published var roundStart = Date()
 
     private var loading = false
 
@@ -210,7 +214,10 @@ final class Game: ObservableObject {
         case .qahwa:
             if us >= them { us = Game.target; them = 0 } else { them = Game.target; us = 0 }
         default:
-            let t = (us + them) * mult.rawValue
+            // الأبناط تتضاعف كامل (×٢/×٣/×٤)، لكن المشاريع سقفها ×٢ حتى مع ثري وفور
+            let proj = pu + pt
+            let base = (us + them) - proj
+            let t = base * mult.rawValue + proj * min(mult.rawValue, 2)
             if us >= them { us = t; them = 0 } else { them = t; us = 0 }
         }
         return (us, them)
@@ -228,7 +235,8 @@ final class Game: ObservableObject {
     func record() -> Bool {
         guard canRecord else { return false }
         let r = preview()
-        rounds.append(Round(us: r.us, them: r.them, note: note()))
+        let secs = max(0, Int(Date().timeIntervalSince(roundStart)))
+        rounds.append(Round(us: r.us, them: r.them, note: note(), secs: secs))
         abnat = ""
         manualUs = ""
         manualThem = ""
@@ -236,6 +244,7 @@ final class Game: ObservableObject {
         asking = nil
         mult = .normal
         stampClosed = false
+        roundStart = Date()
         pushLive()
         return true
     }
@@ -255,6 +264,7 @@ final class Game: ObservableObject {
         asking = nil
         mult = .normal
         stampClosed = false
+        roundStart = Date()
         pushLive()
     }
 
@@ -310,7 +320,8 @@ final class Game: ObservableObject {
             "us": usTotal, "them": themTotal,
             "target": Game.target, "over": isOver,
             "winner": winner == .us ? "us" : (winner == .them ? "them" : ""),
-            "rounds": rounds.map { ["note": $0.note, "us": $0.us, "them": $0.them] }
+            "roundStart": Int(roundStart.timeIntervalSince1970 * 1000),
+            "rounds": rounds.map { ["note": $0.note, "us": $0.us, "them": $0.them, "secs": $0.secs ?? 0] }
         ]
     }
 

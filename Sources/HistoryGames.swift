@@ -81,20 +81,20 @@ struct ArchivedDetailView: View {
                 }
                 VStack(spacing: 0) {
                     HStack(spacing: 8) {
-                        Text("#").frame(width: 24, alignment: .leading)
                         Text("الجولة").frame(maxWidth: .infinity, alignment: .leading)
-                        Text("لنا").frame(width: 50)
-                        Text("لهم").frame(width: 50)
+                        Text("لنا").frame(width: 46)
+                        Text("لهم").frame(width: 46)
+                        Text("الوقت").frame(width: 52)
                     }
                     .font(t.heavy(13)).foregroundStyle(t.sub)
                     .padding(.horizontal, 12).padding(.vertical, 8)
                     ForEach(Array(g.rounds.enumerated()), id: \.element.id) { i, r in
                         HStack(spacing: 8) {
-                            Text(AR.n(i + 1)).font(t.heavy(14)).foregroundStyle(t.sub).frame(width: 24, alignment: .leading)
                             Text(r.note).font(t.heavy(15)).foregroundStyle(t.ink)
                                 .frame(maxWidth: .infinity, alignment: .leading).lineLimit(1).minimumScaleFactor(0.8)
-                            Text(AR.n(r.us)).font(t.num(20)).foregroundStyle(t.acc).frame(width: 50)
-                            Text(AR.n(r.them)).font(t.num(20)).foregroundStyle(t.ink).frame(width: 50)
+                            Text(AR.n(r.us)).font(t.num(19)).foregroundStyle(t.acc).frame(width: 46)
+                            Text(AR.n(r.them)).font(t.num(19)).foregroundStyle(t.ink).frame(width: 46)
+                            Text(timeStr(r.secs ?? 0)).font(t.num(13)).foregroundStyle(t.sub).frame(width: 52)
                         }
                         .padding(.horizontal, 12).padding(.vertical, 10)
                         .overlay(alignment: .bottom) {

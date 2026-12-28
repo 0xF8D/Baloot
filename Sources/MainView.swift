@@ -7,6 +7,12 @@ import UIKit
 /// يثبّت اتجاه «+٢٠» داخل النص العربي
 func plus(_ v: Int) -> String { "\u{2066}+\(AR.n(v))\u{2069}" }
 
+/// وقت بصيغة د:ثث بالأرقام العربية
+func timeStr(_ s: Int) -> String {
+    let m = s / 60, c = s % 60
+    return "\u{2066}" + AR.n(m) + ":" + (c < 10 ? "٠" + AR.n(c) : AR.n(c)) + "\u{2069}"
+}
+
 /// يفتح شيت المشاركة في الآيفون بعناصر جاهزة
 func shareItems(_ items: [Any]) {
     guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first,
@@ -297,9 +303,6 @@ struct EntryCard: View {
     var body: some View {
         let p = game.preview()
         VStack(spacing: 8) {
-            // وضع الإدخال: حسبة الأبناط أو سريع (نشرة يدوية)
-            Seg(items: [(false, "حسبة الأبناط"), (true, "سريع")], selected: game.simple) { game.simple = $0 }
-
             if game.simple {
                 HStack(spacing: 8) {
                     manualField("لنا", text: Binding(get: { game.manualUs }, set: { game.setManualUs($0) }))
@@ -445,7 +448,7 @@ struct EntryCard: View {
                 HStack(spacing: 8) {
                     Image(systemName: game.isSharing ? "dot.radiowaves.left.and.right" : "square.and.arrow.up")
                         .font(.system(size: 16, weight: .bold))
-                    Text(game.isSharing ? "بث مباشر · كود \(game.shareCode)" : "مشاركة الجولة").font(t.head(20))
+                    Text(game.isSharing ? "بث مباشر · كود \(game.shareCode)" : "شارك التسجيلة").font(t.head(20))
                 }
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)
@@ -551,25 +554,18 @@ struct HistoryView: View {
 
     var body: some View {
         VStack(spacing: 3) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("السجل").font(t.head(20)).foregroundStyle(t.ink)
-                Spacer()
-                Text("\(AR.n(game.rounds.count)) جولات").font(t.body(12)).foregroundStyle(t.sub)
-            }
-            .padding(.horizontal, 4)
-
             HStack(spacing: 8) {
-                Text("#").frame(width: 24, alignment: .leading)
                 Text("الجولة").frame(maxWidth: .infinity, alignment: .leading)
-                Text("لنا").frame(width: 50)
-                Text("لهم").frame(width: 50)
+                Text("لنا").frame(width: 46)
+                Text("لهم").frame(width: 46)
+                Text("الوقت").frame(width: 52)
             }
             .font(t.heavy(13))
             .foregroundStyle(t.sub)
             .padding(.horizontal, 12)
 
             if game.rounds.isEmpty {
-                Text("ما فيه جولات للحين، سجّل أول جولة")
+                Text("ما فيه جولات للحين, سجّل أول جولة")
                     .font(t.body(13))
                     .foregroundStyle(t.sub)
                     .padding(.vertical, 18)
@@ -579,11 +575,11 @@ struct HistoryView: View {
             ForEach(items, id: \.element.id) { item in
                 let first = item.offset == game.rounds.count - 1
                 HStack(spacing: 8) {
-                    Text(AR.n(item.offset + 1)).font(t.heavy(14)).foregroundStyle(t.sub).frame(width: 24, alignment: .leading)
                     Text(item.element.note).lineLimit(1).minimumScaleFactor(0.8)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    Text(AR.n(item.element.us)).font(t.num(21)).foregroundStyle(t.acc).frame(width: 50)
-                    Text(AR.n(item.element.them)).font(t.num(21)).foregroundStyle(t.ink).frame(width: 50)
+                    Text(AR.n(item.element.us)).font(t.num(20)).foregroundStyle(t.acc).frame(width: 46)
+                    Text(AR.n(item.element.them)).font(t.num(20)).foregroundStyle(t.ink).frame(width: 46)
+                    Text(timeStr(item.element.secs ?? 0)).font(t.num(14)).foregroundStyle(t.sub).frame(width: 52)
                 }
                 .font(first ? t.heavy(16) : t.heavy(15))
                 .foregroundStyle(t.ink)
