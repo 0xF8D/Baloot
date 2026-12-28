@@ -48,7 +48,7 @@ struct HeaderView: View {
                     HStack(spacing: 8) {
                         GoldRule()
                         DiamondShape().fill(Color(hex: 0xA8823A)).frame(width: 11, height: 11)
-                        Text("شيريا").font(t.head(34)).foregroundStyle(t.ink)
+                        Text("شيريا").font(t.head(34)).foregroundStyle(t.ink).lineLimit(1).fixedSize()
                         DiamondShape().fill(Color(hex: 0xA8823A)).frame(width: 11, height: 11)
                         GoldRule()
                     }
@@ -62,7 +62,7 @@ struct HeaderView: View {
                 HStack(spacing: 10) {
                     BalootMark(kind: .sadu, size: 42)
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("شيريا").font(t.head(30)).foregroundStyle(Color(hex: 0xFBF5EA))
+                        Text("شيريا").font(t.head(30)).foregroundStyle(Color(hex: 0xFBF5EA)).lineLimit(1).minimumScaleFactor(0.7)
                         Text("الصكّة على ١٥٢").font(t.heavy(11)).tracking(1.5).foregroundStyle(Color(hex: 0xE0C58A))
                     }
                     Spacer()
@@ -81,7 +81,7 @@ struct HeaderView: View {
                 HStack(spacing: 10) {
                     BalootMark(kind: .qahwa, size: 42)
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("شيريا").font(t.head(32)).foregroundStyle(Color(hex: 0xF0C878))
+                        Text("شيريا").font(t.head(32)).foregroundStyle(Color(hex: 0xF0C878)).lineLimit(1).minimumScaleFactor(0.7)
                         Text("الصكّة على ١٥٢").font(t.body(11)).foregroundStyle(Color(hex: 0xE7D6BE))
                     }
                     Spacer()

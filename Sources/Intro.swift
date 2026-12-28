@@ -16,7 +16,7 @@ struct IntroView: View {
     var body: some View {
         let t = Theme.of(kind)
         let gold = LinearGradient(colors: [t.logoText, t.logoFrame], startPoint: .top, endPoint: .bottom)
-        let title = Text("شيريا").font(.custom(t.headFont, size: 84))
+        let title = Text("شيريا").font(.custom(t.headFont, size: 84)).lineLimit(1).minimumScaleFactor(0.5)
 
         ZStack {
             t.logoBg.ignoresSafeArea()
