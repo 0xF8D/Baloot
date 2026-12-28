@@ -383,6 +383,12 @@ final class Game: ObservableObject {
         let s = Saved(rounds: rounds, teamUs: teamUs, teamThem: teamThem, names: names,
                       isSharing: isSharing, shareCode: shareCode, simple: simple)
         if let d = try? JSONEncoder().encode(s) { UserDefaults.standard.set(d, forKey: key) }
+        // لقطة النتيجة لسيري (كم النشرة؟)
+        let u = UserDefaults.standard
+        u.set(usTotal, forKey: "score.us")
+        u.set(themTotal, forKey: "score.them")
+        u.set(teamUs, forKey: "score.usName")
+        u.set(teamThem, forKey: "score.themName")
     }
 
     private func load() {
