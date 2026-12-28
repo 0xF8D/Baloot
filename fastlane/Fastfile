@@ -20,6 +20,7 @@ platform :ios do
       type: "appstore",
       app_identifier: "com.f8d.baloot",
       git_url: ENV["MATCH_GIT_URL"],
+      git_branch: "certs",
       api_key: api_key,
       readonly: false
     )

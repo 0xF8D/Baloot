@@ -3,6 +3,9 @@ name: Release — signed → App Store Connect
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   release:
     runs-on: macos-15
@@ -18,8 +21,6 @@ jobs:
           if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
             printf 'enum CloudSecrets {\n    static let url = "%s"\n    static let anonKey = "%s"\n}\n' "$SUPABASE_URL" "$SUPABASE_ANON_KEY" > Sources/CloudSecrets.swift
             echo "secrets injected"
-          else
-            echo "no secrets — live sharing disabled in this build"
           fi
 
       - name: Install tools
@@ -36,5 +37,5 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
-          MATCH_GIT_URL: ${{ secrets.MATCH_GIT_URL }}
+          MATCH_GIT_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
         run: bundle exec fastlane release
