@@ -1,0 +1,49 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "توقيع ورفع شيريا إلى App Store Connect"
+  lane :release do
+    setup_ci(platform: "ios")
+
+    api_key = app_store_connect_api_key(
+      key_id: ENV["ASC_KEY_ID"],
+      issuer_id: ENV["ASC_ISSUER_ID"],
+      key_content: ENV["ASC_KEY_P8"],
+      is_key_content_base64: true
+    )
+
+    # توليد مشروع Xcode من project.yml
+    sh("cd .. && xcodegen generate")
+
+    # جلب/إنشاء شهادة التوزيع والبروفايل وتخزينها في ريبو الشهادات
+    match(
+      type: "appstore",
+      app_identifier: "com.f8d.baloot",
+      git_url: ENV["MATCH_GIT_URL"],
+      api_key: api_key,
+      readonly: false
+    )
+
+    update_code_signing_settings(
+      use_automatic_signing: false,
+      path: "Baloot.xcodeproj",
+      profile_name: "match AppStore com.f8d.baloot",
+      code_sign_identity: "Apple Distribution",
+      bundle_identifier: "com.f8d.baloot"
+    )
+
+    build_app(
+      project: "Baloot.xcodeproj",
+      scheme: "Baloot",
+      export_method: "app-store",
+      export_options: {
+        provisioningProfiles: { "com.f8d.baloot" => "match AppStore com.f8d.baloot" }
+      }
+    )
+
+    upload_to_testflight(
+      api_key: api_key,
+      skip_waiting_for_build_processing: true
+    )
+  end
+end
