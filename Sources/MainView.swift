@@ -59,7 +59,7 @@ struct HeaderView: View {
             }
         case .sadu:
             VStack(spacing: 0) {
-                ZigzagStrip(size: 10, fg: Color(hex: 0xC9A24F), bg: Color(hex: 0x5E6B3A))
+                ZigzagStrip(size: 10, fg: Color(hex: 0xC9A24F), bg: Color(hex: 0x6E4FA3))
                 HStack(spacing: 10) {
                     BalootMark(kind: .sadu, size: 42)
                     VStack(alignment: .leading, spacing: 0) {

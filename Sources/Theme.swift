@@ -104,16 +104,16 @@ struct Theme {
                          gearColor: Color(hex: 0x1A1A1A), gearBg: Color(hex: 0x1A1A1A, alpha: 0.06))
         case .sadu:
             return Theme(kind: k,
-                         bg: Color(hex: 0xF4F1E6), card: Color(hex: 0xFFFFFF), field: Color(hex: 0xECEADC),
-                         ink: Color(hex: 0x26281A), sub: Color(hex: 0x6B6A4A), line: Color(hex: 0xE1DDC9),
-                         acc: Color(hex: 0x5E6B3A), accInk: Color(hex: 0xFFFFFF),
-                         alt: Color(hex: 0x26281A), altInk: Color(hex: 0xF4F1E6), gold: Color(hex: 0xC9A24F),
+                         bg: Color(hex: 0xECE7F3), card: Color(hex: 0xFFFFFF), field: Color(hex: 0xE7E1F0),
+                         ink: Color(hex: 0x272038), sub: Color(hex: 0x6E6686), line: Color(hex: 0xDDD5EA),
+                         acc: Color(hex: 0x6E4FA3), accInk: Color(hex: 0xFFFFFF),
+                         alt: Color(hex: 0x272038), altInk: Color(hex: 0xECE7F3), gold: Color(hex: 0xC9A24F),
                          headFont: FontName.cairo, numFont: FontName.tajawalHeavy,
                          bodyFont: FontName.tajawal, bodyHeavy: FontName.tajawalHeavy,
                          r: 12, R: 20, leaf: false,
-                         logoBg: Color(hex: 0x26281A), logoFrame: Color(hex: 0xC9A24F), logoText: Color(hex: 0xEFE6C8),
-                         stamp: Color(hex: 0x5E6B3A),
-                         gearColor: Color(hex: 0x5E6B3A), gearBg: Color(hex: 0x5E6B3A, alpha: 0.09))
+                         logoBg: Color(hex: 0x272038), logoFrame: Color(hex: 0xC9A24F), logoText: Color(hex: 0xEFE6C8),
+                         stamp: Color(hex: 0x6E4FA3),
+                         gearColor: Color(hex: 0x6E4FA3), gearBg: Color(hex: 0x6E4FA3, alpha: 0.10))
         case .qahwa:
             return Theme(kind: k,
                          bg: Color(hex: 0x221510), card: Color(hex: 0x2F1E14), field: Color(hex: 0x3A2619),

@@ -164,7 +164,7 @@ struct BackgroundPattern: View {
                     row += 1
                 }
             case .sadu:
-                let c = Color(hex: 0x5E6B3A).opacity(0.05)
+                let c = Color(hex: 0x6E4FA3).opacity(0.05)
                 var y: CGFloat = 0
                 while y < sz.height {
                     ctx.fill(Path(CGRect(x: 0, y: y, width: sz.width, height: 1)), with: .color(c))
