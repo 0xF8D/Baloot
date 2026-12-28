@@ -21,7 +21,7 @@ enum ThemeKind: String, CaseIterable, Identifiable, Codable {
     var name: String {
         switch self {
         case .lux: return "الفاخر"
-        case .sadu: return "سدو"
+        case .sadu: return "خزامى"
         case .qahwa: return "قهوة"
         }
     }
@@ -116,16 +116,16 @@ struct Theme {
                          gearColor: Color(hex: 0x5E6B3A), gearBg: Color(hex: 0x5E6B3A, alpha: 0.09))
         case .qahwa:
             return Theme(kind: k,
-                         bg: Color(hex: 0xF6EDE0), card: Color(hex: 0xFCF6EC), field: Color(hex: 0xF6EDE0),
-                         ink: Color(hex: 0x2A190F), sub: Color(hex: 0x6B4630), line: Color(hex: 0xE2CFB4),
-                         acc: Color(hex: 0x3B2416), accInk: Color(hex: 0xF0C878),
-                         alt: Color(hex: 0x6F7D45), altInk: Color(hex: 0xFCF6EC), gold: Color(hex: 0xC98B2B),
-                         headFont: FontName.lalezar, numFont: FontName.lalezar,
-                         bodyFont: FontName.cairo, bodyHeavy: FontName.cairo,
-                         r: 12, R: 22, leaf: true,
-                         logoBg: Color(hex: 0x2A190F), logoFrame: Color(hex: 0xC98B2B), logoText: Color(hex: 0xF0C878),
-                         stamp: Color(hex: 0x3B2416),
-                         gearColor: Color(hex: 0xF0C878), gearBg: Color.white.opacity(0.08))
+                         bg: Color(hex: 0x221510), card: Color(hex: 0x2F1E14), field: Color(hex: 0x3A2619),
+                         ink: Color(hex: 0xF2E4CE), sub: Color(hex: 0xB6A085), line: Color(hex: 0x4A3220),
+                         acc: Color(hex: 0xC98B2B), accInk: Color(hex: 0x241610),
+                         alt: Color(hex: 0x3A2619), altInk: Color(hex: 0xF2E4CE), gold: Color(hex: 0xE0B050),
+                         headFont: FontName.cairo, numFont: FontName.tajawalHeavy,
+                         bodyFont: FontName.tajawal, bodyHeavy: FontName.tajawalHeavy,
+                         r: 12, R: 20, leaf: false,
+                         logoBg: Color(hex: 0x241610), logoFrame: Color(hex: 0xC98B2B), logoText: Color(hex: 0xF2E4CE),
+                         stamp: Color(hex: 0xC98B2B),
+                         gearColor: Color(hex: 0xE0B050), gearBg: Color.white.opacity(0.10))
         }
     }
 }

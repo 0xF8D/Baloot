@@ -164,14 +164,14 @@ struct BackgroundPattern: View {
                     row += 1
                 }
             case .sadu:
-                let c = Color(hex: 0x7E1F1A).opacity(0.045)
+                let c = Color(hex: 0x5E6B3A).opacity(0.05)
                 var y: CGFloat = 0
                 while y < sz.height {
                     ctx.fill(Path(CGRect(x: 0, y: y, width: sz.width, height: 1)), with: .color(c))
                     y += 4
                 }
             case .qahwa:
-                let c = Color(hex: 0x3B2416).opacity(0.06)
+                let c = Color(hex: 0xC98B2B).opacity(0.05)
                 var y: CGFloat = 0
                 while y < sz.height {
                     var x: CGFloat = 0

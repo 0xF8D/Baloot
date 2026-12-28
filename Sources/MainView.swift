@@ -78,15 +78,15 @@ struct HeaderView: View {
                 HStack(spacing: 10) {
                     BalootMark(kind: .qahwa, size: 42)
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("شيريا").font(t.head(32)).foregroundStyle(Color(hex: 0xF0C878)).lineLimit(1).minimumScaleFactor(0.7)
-                        Text("الصكّة على ١٥٢").font(t.body(11)).foregroundStyle(Color(hex: 0xE7D6BE))
+                        Text("شيريا").font(t.head(32)).foregroundStyle(t.gold).lineLimit(1).minimumScaleFactor(0.7)
+                        Text("الصكّة على ١٥٢").font(t.heavy(11)).tracking(1.5).foregroundStyle(Color(hex: 0xB6A085))
                     }
                     Spacer()
                     gear
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
-                .background(Color(hex: 0x3B2416).ignoresSafeArea(edges: .top))
+                .background(Color(hex: 0x3A2317).ignoresSafeArea(edges: .top))
                 PodsStrip()
             }
         }
@@ -126,22 +126,35 @@ struct ScoreView: View {
                 luxCard(.us, dark: true)
                 luxCard(.them, dark: false)
             }
-        case .sadu:
-            HStack(spacing: 0) {
-                saduHalf(.us)
-                VerticalWeave(width: 10, fg: Color(hex: 0x7E1F1A), bg: Color(hex: 0x1C1410))
-                    .padding(.vertical, 8)
-                saduHalf(.them)
-            }
-            .background(Color(hex: 0xFBF5EA))
-            .overlay(Rectangle().stroke(Color(hex: 0xB8913F), lineWidth: 1).padding(4))
-            .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color(hex: 0x1C1410), lineWidth: 2))
-        case .qahwa:
-            VStack(spacing: 8) {
-                qahwaRow(.us, dark: true)
-                qahwaRow(.them, dark: false)
+        case .sadu, .qahwa:
+            HStack(spacing: 10) {
+                filledCard(.us)
+                filledCard(.them)
             }
         }
+    }
+
+    /// بطاقة معبّأة: «لنا» بلون التمييز، «لهم» بطاقة الخلفية — تتبع ألوان الثيم
+    private func filledCard(_ team: Team) -> some View {
+        let us = team == .us
+        return VStack(spacing: 1) {
+            Text(label(team)).font(t.heavy(13))
+                .foregroundStyle(us ? t.accInk.opacity(0.9) : t.sub)
+            Text(names(team).isEmpty ? " " : names(team)).font(t.body(11)).lineLimit(1)
+                .foregroundStyle(us ? t.accInk.opacity(0.75) : t.sub)
+            Text(AR.n(total(team))).font(t.num(48))
+                .foregroundStyle(us ? t.accInk : t.ink)
+                .contentTransition(.numericText())
+            Text(plus(last(team))).font(t.heavy(14))
+                .padding(.horizontal, 12).padding(.vertical, 2)
+                .foregroundStyle(us ? t.accInk : t.acc)
+                .background(us ? t.accInk.opacity(0.16) : t.field, in: Capsule())
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 10).padding(4)
+        .background(us ? t.acc : t.card, in: t.shape(true))
+        .overlay(t.shape(true).stroke(us ? Color.clear : t.line, lineWidth: 1))
+        .shadow(color: .black.opacity(us ? 0.14 : 0.05), radius: 6, y: 3)
     }
 
     private func luxCard(_ team: Team, dark: Bool) -> some View {
