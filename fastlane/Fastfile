@@ -25,9 +25,12 @@ platform :ios do
       readonly: false
     )
 
+    team_id = ENV["sigh_com.f8d.baloot_appstore_team-id"]
+
     update_code_signing_settings(
       use_automatic_signing: false,
       path: "Baloot.xcodeproj",
+      team_id: team_id,
       profile_name: "match AppStore com.f8d.baloot",
       code_sign_identity: "Apple Distribution",
       bundle_identifier: "com.f8d.baloot"
@@ -37,6 +40,7 @@ platform :ios do
       project: "Baloot.xcodeproj",
       scheme: "Baloot",
       export_method: "app-store",
+      xcargs: "DEVELOPMENT_TEAM=#{team_id}",
       export_options: {
         provisioningProfiles: { "com.f8d.baloot" => "match AppStore com.f8d.baloot" }
       }
